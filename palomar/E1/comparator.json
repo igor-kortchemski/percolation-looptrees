@@ -1,0 +1,27 @@
+{
+  "challenge_module": "PercolationLooptreesE1Challenge",
+  "solution_module": "PercolationLooptreesE1Solution",
+  "theorem_names": [
+    "PercolationLooptrees.theorem_1_1",
+    "PercolationLooptrees.theorem_1_1_joint",
+    "PercolationLooptrees.exists_uipt",
+    "PercolationLooptrees.IsUIPT.unique",
+    "PercolationLooptrees.exists_isBernoulliPercolation",
+    "BGW.RandomMaps.ExposureBoundaryMap.exposedVertexCount_some_ofRaw",
+    "BGW.RandomMaps.rawBoundaryMapIso_equivalence",
+    "BGW.RandomMaps.BoundaryMap.ofRaw_surjective",
+    "BGW.RandomMaps.RawBoundaryMap.perimeter_eq_of_iso",
+    "BGW.RandomMaps.RawBoundaryMap.innerVertexCount_eq_of_iso",
+    "BGW.RandomMaps.RawBoundaryMap.isTriangulation_eq_of_iso",
+    "PercolationLooptrees.LocalMap.realize._proof_1"
+  ],
+  "definition_names": [
+    "BGW.RandomMaps.ExposureBoundaryMap.exposedVertexCount"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -5,6 +5,7 @@ public import PercolationLooptrees.Defs.Appendix
 public import PercolationLooptrees.Statements.Section3
 public import PercolationLooptrees.Statements.Section3Trees
 public import PercolationLooptrees.Statements.Lemma4_3
+public import PercolationLooptrees.Statements.Remark3_3
 public import PercolationLooptrees.Statements.Section6
 public import PercolationLooptrees.Defs.LocalMaps
 public import PercolationLooptrees.Defs.Percolation

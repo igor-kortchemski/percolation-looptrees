@@ -17,8 +17,8 @@ I. Kortchemski, *Percolation on random triangulations and stable looptrees*.
 * `IsUIPT μ`: `μ` is a probability measure on the local space and, for every radius `r`, the law of
   the ball `[T_N]_r` converges to the law of `[T_∞]_r` (`eq:charT`). Ball types are countable and
   discrete, so convergence in distribution is convergence of the probability of each ball type.
-  Existence (`exists_uipt`) and uniqueness are theorems to prove; results on the UIPT are stated for
-  every `μ` with `IsUIPT μ`.
+  Existence (`exists_uipt`) and uniqueness (`IsUIPT.unique`) are proved in `Statements/Section4`;
+  results on the UIPT are stated for every `μ` with `IsUIPT μ`.
 * `boltzmannLaw`: the critical Boltzmann law `P_b(T) ∝ r_c^{#V(T)}` on finite triangulations of the
   sphere (Section 5.1).
 * Possible hulls: `IsHullMap` (`𝕋^B ∪ {†}`), `BallType.IsHullShaped` (finite, coloured, `†`

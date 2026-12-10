@@ -32,3 +32,27 @@ name = "PercolationLooptreesChallenge"
 
 [[lean_lib]]
 name = "PercolationLooptreesSolution"
+
+# Palomar entry E1 (Theorem 1.1)
+[[lean_lib]]
+name = "PalomarE1"
+srcDir = "palomar/E1"
+roots = ["PercolationLooptreesE1Challenge", "PercolationLooptreesE1Solution"]
+
+# Palomar entry E3 (Theorem 1.3): single-file Challenge and its Solution
+[[lean_lib]]
+name = "PalomarE3"
+srcDir = "palomar/E3"
+roots = ["PercolationLooptreesE3Challenge", "PercolationLooptreesE3Solution"]
+
+# Palomar entry E2a (Theorem 1.2 (i), (iii))
+[[lean_lib]]
+name = "PalomarE2a"
+srcDir = "palomar/E2a"
+roots = ["PercolationLooptreesE2aChallenge", "PercolationLooptreesE2aSolution"]
+
+# Palomar entry E2b (Theorem 1.2 (ii))
+[[lean_lib]]
+name = "PalomarE2b"
+srcDir = "palomar/E2b"
+roots = ["PercolationLooptreesE2bChallenge", "PercolationLooptreesE2bSolution"]

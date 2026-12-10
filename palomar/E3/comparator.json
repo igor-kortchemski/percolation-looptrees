@@ -1,0 +1,26 @@
+{
+  "challenge_module": "PercolationLooptreesE3Challenge",
+  "solution_module": "PercolationLooptreesE3Solution",
+  "theorem_names": [
+    "PercolationLooptrees.theorem_1_3",
+    "BGW.RandomMaps.rawBoundaryMapIso_equivalence",
+    "BGW.RandomMaps.RawBoundaryMap.perimeter_eq_of_iso",
+    "BGW.RandomMaps.RawBoundaryMap.isSimpleBoundary_eq_of_iso",
+    "BGW.RandomMaps.RawBoundaryMap.innerVertexCount_eq_of_iso",
+    "BGW.RandomMaps.RawBoundaryMap.isTriangulation_eq_of_iso",
+    "PercolationLooptrees.rc._proof_1",
+    "PercolationLooptrees.gammaC._proof_1",
+    "PercolationLooptrees.xi._proof_1",
+    "PercolationLooptrees.q._proof_1",
+    "PercolationLooptrees.Ca._proof_1",
+    "PercolationLooptrees.Ca._proof_2",
+    "PercolationLooptrees.Ca._proof_3"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

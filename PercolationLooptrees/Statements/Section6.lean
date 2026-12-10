@@ -62,7 +62,9 @@ theorem theorem_6_4 {α C : ℝ} (hα1 : 1 < α) (hα2 : α < 2) (hC : 0 < C) (�
 (i) For `n ≥ 1`, `GW_ρ(|τ| = n) = P(S_n = n − 1)/n`.
 (ii) For every `F : ℕ → ℝ_+` and `n ≥ 1` with `GW_ρ(|τ| = n) > 0`,
 `GW_ρ[Σ_{u ∈ τ} F(k_u) | |τ| = n] = n E[F(S_1) | S_n = n − 1]`, where
-`E[F(S_1) | S_n = n − 1] = Σ_k F(k) ρ(k) P(S_{n−1} = n − 1 − k)/P(S_n = n − 1)`. -/
+`E[F(S_1) | S_n = n − 1] = Σ_k F(k) ρ(k) P(S_{n−1} = n − 1 − k)/P(S_n = n − 1)`. The sum runs over
+`0 ≤ k < n`: given `S_n = n − 1`, the first step (steps are nonnegative) is at most `n − 1`, so this is the
+exact support of `S_1` on that event, not a restriction. -/
 theorem lemma_6_5 (ρ : ℕ → ℝ) (hρ0 : ∀ k, 0 ≤ ρ k) (hρ1 : HasSum ρ 1) :
     (∀ n : ℕ, 1 ≤ n → gwSizeProb ρ n = walkProb ρ n (n - 1) / n) ∧
     (∀ (F : ℕ → ℝ), (∀ k, 0 ≤ F k) → ∀ n : ℕ, 1 ≤ n → 0 < gwSizeProb ρ n →
@@ -74,8 +76,9 @@ theorem lemma_6_5 (ρ : ℕ → ℝ) (hρ0 : ∀ k, 0 ≤ ρ k) (hρ1 : HasSum �
 /-- **Lemma 6.6** (arXiv v3: Lemma A.6; corrected). Let `ξ` be a critical probability law on `ℕ` of span `1` with
 generating function `F`, and assume that for some `c > 0`,
 `F(z) = z + c (1 − z)^α + o(|1 − z|^α)` as `z → 1` with `|z| ≤ 1` (principal branch). Let `S_N` be the
-sum of `N` i.i.d. copies of `ξ`. Then there exist `c_1, c_2 > 0` such that for all `k, N ≥ 1`,
-`P(S_N = N − k) ≤ c_1 N^{−1/α} exp(−c_2 k^α/N)`.
+sum of `N` i.i.d. copies of `ξ`. Then there exist `c_1, c_2 > 0` such that for `1 ≤ k ≤ N`,
+`P(S_N = N − k) ≤ c_1 N^{−1/α} exp(−c_2 k^α/N)`. (For `k > N` the paper's event `S_N = N − k < 0` is empty,
+whereas `N − k` in `ℕ` would be `0`; hence the hypothesis `k ≤ N`.)
 
 Correction: the paper writes the expansion as `1 + (z − 1) + c (z − 1)^α + o(|z − 1|^α)` with any
 `c ∈ ℝ`; for `c = 0` the conclusion fails (`ξ` binomial `(2, 1/2)` gives `P(S_N = N − 1) ≍ N^{−1/2}`),
