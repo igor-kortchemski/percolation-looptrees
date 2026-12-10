@@ -26,7 +26,12 @@ project:
     exposure (Proposition 3.2), the Janson–Stefánsson reduction (Proposition
     3.6), the colour symmetry of the hulls (Proposition 4.1), the identification
     of the scooped-out triangulation with a contracted looptree in a
-    vertex-metric form (Lemma 4.3), and the technical estimates of Section 6.
+    vertex-metric form (Lemma 4.3), and the technical estimates of Section 6,
+    as well as Remark 3.3 (the means of the offspring laws of the two-type
+    Galton–Watson tree, critical if and only if a = 1/2). This file describes
+    the whole repository; the four Palomar entries drawn from it (Theorem 1.1;
+    Theorem 1.2 (i), (iii); Theorem 1.2 (ii); Theorem 1.3) have their own
+    formalization.yaml in palomar/E1, palomar/E2a, palomar/E2b and palomar/E3.
   authors:
     - Igor Kortchemski
   license: Apache-2.0
@@ -69,7 +74,15 @@ related_formalizations:
       1.2 and 6.4 and Proposition 6.3.
 status:
   scope: >-
-    The compared targets, listed in comparator.json and restated in
+    The root comparator.json is the repository's full local check, not a
+    Palomar entry: its Challenge, PercolationLooptreesChallenge.lean with 35
+    modules, exceeds the size limit of a Palomar Challenge. The Palomar entries
+    are the four single-file Challenges of palomar/E1 (Theorem 1.1,
+    PercolationLooptrees.theorem_1_1 and theorem_1_1_joint), palomar/E2a
+    (Theorem 1.2 (i), (iii)), palomar/E2b (Theorem 1.2 (ii)) and palomar/E3
+    (Theorem 1.3), each with its comparator.json and formalization.yaml, which
+    describe their definition holes and the compared theorems that pin them.
+    The targets of the full local check, restated in
     PercolationLooptreesChallenge.lean and its modules, are Theorem 1.1
     (PercolationLooptrees.theorem_1_1), Theorem 1.2 (i)–(iii)
     (PercolationLooptrees.theorem_1_2_supercritical, theorem_1_2_critical,
@@ -85,9 +98,13 @@ status:
     additional compared theorem BGW.Skorokhod.dist_eq_j1Dist. The repository
     proves all 19 numbered statements of the paper (Theorems 1.1, 1.2, 1.3, 6.4;
     Propositions 2.1, 3.2, 3.4, 3.6, 4.1, 4.2, 5.1, 6.3; Lemmas 3.5, 4.3, 6.1,
-    6.2, 6.5, 6.6; Corollary 6.7) and formalizes Definition 3.1; Lemma 4.3 is
-    proved in a vertex-metric form (equality of multigraphs not formalized);
-    the remarks are not formalized.
+    6.2, 6.5, 6.6; Corollary 6.7), eight of them in corrected form, and
+    formalizes Definition 3.1; Lemma 4.3 is proved in a vertex-metric form
+    (equality of multigraphs not formalized), and Remark 3.3 is also proved.
+    Remark 3.7 (an attribution) and Remark 5.2 (arithmetic on the Boltzmann
+    analogue of Theorem 1.1, which is not formalized) are not formalized,
+    nor are the Boltzmann analogues of Section 5.1, the type II results of
+    Section 5.2 and the conjecture of Section 5.3.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -153,7 +170,8 @@ fidelity:
     (the printed formula is the joint probability with the event nice; the
     conditioned law is divided by (√3/2)a(1−a)); Proposition 5.1 (constant
     (r_c(2−√3)/4 − r_c²)^{−1} jointly, (a(1−a)r_c²(Z_2−1))^{−1} given nice,
-    instead of 192√3); Lemma 6.6 (expansion z + c(1−z)^α + o(|1−z|^α) with c > 0);
+    instead of 192√3); Lemma 6.6 (expansion z + c(1−z)^α + o(|1−z|^α) with c > 0;
+    the bound is stated for 1 ≤ k ≤ N, the event being empty for k > N);
     Proposition 6.3 (ii), (iii) (constants κCD^{s+1}M|Γ(−1/α)| and κCD^sM);
     Corollary 6.7 (second constant 3^{−1/6}/(√(2π)|Γ(−2/3)|)). Lemma 4.3 is
     proved as a distance-preserving bijection of the vertex sets, equality of
@@ -173,9 +191,11 @@ review:
   notes: >-
     Every statement and definition had two blind, separate agent reviews, then
     the author's review and approval, including every corrected statement. Every
-    proof was re-audited by an independent reviewer. A local run of the Comparator tools (statement comparison, axiom
-    check, leanchecker and NanoDa replay) passed on 10 December 2026; the
-    official Palomar preflight has not been run; CI has not run yet.
+    proof was re-audited by an independent reviewer. A local run of the
+    Comparator tools (statement comparison, axiom check, leanchecker and NanoDa
+    replay) on the full local check passed on 10 December 2026; the local runs
+    of the four Palomar entries are recorded in the README; the official
+    Palomar preflight has not been run; CI has not run yet.
 alignment:
   namespace: PercolationLooptrees
   statements:
@@ -183,7 +203,7 @@ alignment:
       lean: PercolationLooptrees.theorem_1_1, PercolationLooptrees.theorem_1_1_joint
       module: PercolationLooptrees.Statements.Section4
       status: proved in corrected form
-      note: Constant 4·3^{1/6}/Γ(−2/3)² given nice; 3^{2/3}/(2Γ(−2/3)²) jointly with nice.
+      note: theorem_1_1 is the paper's statement (given nice), constant 4·3^{1/6}/Γ(−2/3)²; theorem_1_1_joint, 3^{2/3}/(2Γ(−2/3)²) jointly with nice.
     - source: Theorem 1.2 (i)
       lean: PercolationLooptrees.theorem_1_2_supercritical
       module: PercolationLooptrees.Statements.Section1
@@ -217,6 +237,11 @@ alignment:
       module: PercolationLooptrees.Statements.Section3
       status: proved in corrected form
       note: For |t| ≥ 2.
+    - source: Remark 3.3
+      lean: PercolationLooptrees.remark_3_3
+      module: PercolationLooptrees.Statements.Remark3_3
+      status: proved
+      note: The mean of μ• is 1/γ, that of μ∘_a is γ/(2a), and their product is 1 if and only if a = 1/2.
     - source: Proposition 3.4
       lean: PercolationLooptrees.proposition_3_4
       module: PercolationLooptrees.Statements.Section3
@@ -237,7 +262,7 @@ alignment:
       lean: PercolationLooptrees.proposition_4_2_conditioned, PercolationLooptrees.proposition_4_2, PercolationLooptrees.proposition_4_2_vertexMap, PercolationLooptrees.proposition_4_2_zero
       module: PercolationLooptrees.Statements.Section4
       status: proved in corrected form
-      note: Conditioned law divided by P_a(nice); joint law as printed; cases h = † and m = 0 added.
+      note: proposition_4_2_conditioned is the paper's statement (given nice), with the factor 1/P_a(nice); proposition_4_2 is the joint law, the printed formula; cases h = † and m = 0 added.
     - source: Lemma 4.3
       lean: PercolationLooptrees.lemma_4_3, PercolationLooptrees.lemma_4_3_ghSpace, PercolationLooptrees.lemma_4_3_simpleGraph
       module: PercolationLooptrees.Statements.Lemma4_3
@@ -247,7 +272,7 @@ alignment:
       lean: PercolationLooptrees.proposition_5_1, PercolationLooptrees.proposition_5_1_conditioned, PercolationLooptrees.boltzmannPartition_eq
       module: PercolationLooptrees.Statements.Section4
       status: proved in corrected form
-      note: Constant (r_c(2−√3)/4 − r_c²)^{−1} jointly, (a(1−a)r_c²(Z_2−1))^{−1} given nice.
+      note: proposition_5_1_conditioned is the paper's statement (given nice), constant (a(1−a)r_c²(Z_2−1))^{−1}; proposition_5_1 is the joint law, constant (r_c(2−√3)/4 − r_c²)^{−1}; the term n = m = 0 is excluded.
     - source: Lemma 6.1 (arXiv v3 Lemma A.1)
       lean: PercolationLooptrees.lemma_6_1
       module: PercolationLooptrees.Statements.Section6
@@ -270,11 +295,12 @@ alignment:
       lean: PercolationLooptrees.lemma_6_5
       module: PercolationLooptrees.Statements.Section6
       status: proved
+      note: The sum in (ii) runs over 0 ≤ k < n, the exact support of the first step given S_n = n − 1.
     - source: Lemma 6.6 (arXiv v3 Lemma A.6)
       lean: PercolationLooptrees.lemma_6_6
       module: PercolationLooptrees.Statements.Section6
       status: proved in corrected form
-      note: Expansion z + c(1−z)^α + o(|1−z|^α) with c > 0; criticality hypothesis kept, unused.
+      note: Expansion z + c(1−z)^α + o(|1−z|^α) with c > 0; stated for 1 ≤ k ≤ N (for k > N the event is empty); criticality hypothesis kept, unused.
     - source: Corollary 6.7 (arXiv v3 Corollary A.7)
       lean: PercolationLooptrees.corollary_6_7
       module: PercolationLooptrees.Statements.Section6

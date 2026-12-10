@@ -32,15 +32,23 @@ jobs:
           lint: 'false'
       - name: Build the library and the Solution with warnings as errors
         run: lake build --wfail PercolationLooptrees PercolationLooptreesSolution
-      - name: Elaborate the Challenge (its sorries are deliberate holes)
+      - name: Elaborate the full local Challenge (its sorries are deliberate holes)
         run: lake build PercolationLooptreesChallenge
-      - name: Check the axioms of the 55 statement declarations
+      - name: Build the Solutions of the four Palomar entries with warnings as errors
+        run: |
+          lake build --wfail PercolationLooptreesE1Solution PercolationLooptreesE2aSolution \
+            PercolationLooptreesE2bSolution PercolationLooptreesE3Solution
+      - name: Elaborate the Challenges of the four Palomar entries (their sorries are deliberate holes)
+        run: |
+          lake build PercolationLooptreesE1Challenge PercolationLooptreesE2aChallenge \
+            PercolationLooptreesE2bChallenge PercolationLooptreesE3Challenge
+      - name: Check the axioms of the 56 statement declarations
         run: |
           set -euo pipefail
           names="theorem_1_1 theorem_1_1_joint theorem_1_2_supercritical theorem_1_2_critical
             theorem_1_2_subcritical theorem_1_3 continuous_ghScale whiteHullLawGivenPerimeter_eq
             genFunA_eq tiltParam_spec Ca_eq_one_sub_mean proposition_2_1 proposition_2_1_finite
-            proposition_2_1_weighted card_necklace proposition_3_2 proposition_3_4 lemma_3_5
+            proposition_2_1_weighted card_necklace proposition_3_2 remark_3_3 proposition_3_4 lemma_3_5
             proposition_3_6 proposition_4_1 proposition_4_2 proposition_4_2_conditioned
             proposition_4_2_vertexMap proposition_4_2_zero lemma_4_3 lemma_4_3_ghSpace
             lemma_4_3_simpleGraph proposition_5_1 proposition_5_1_conditioned boltzmannPartition_eq
@@ -57,7 +65,7 @@ jobs:
             for n in $names; do echo "#print axioms PercolationLooptrees.$n"; done
           } > "$RUNNER_TEMP/Axioms.lean"
           lake env lean "$RUNNER_TEMP/Axioms.lean" 2>&1 | tee "$RUNNER_TEMP/axioms.log"
-          python3 -I - "$RUNNER_TEMP/axioms.log" 55 <<'EOF'
+          python3 -I - "$RUNNER_TEMP/axioms.log" 56 <<'EOF'
           import re
           import sys
 

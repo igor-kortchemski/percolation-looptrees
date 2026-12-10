@@ -35,8 +35,14 @@ correspondence record of the formalization, not a log of Lean edits.
 
 - **Declared formalization scope:** every numbered statement of the paper: Theorems 1.1, 1.2,
   1.3, 6.4; Propositions 2.1, 3.2, 3.4, 3.6, 4.1, 4.2, 5.1, 6.3; Lemmas 3.5, 4.3, 6.1, 6.2, 6.5,
-  6.6; Corollary 6.7; and Definition 3.1 (19 statements and one definition). The remarks (3.3,
-  3.7, 5.2), the open questions and the heuristics of Section 5 are outside the scope.
+  6.6; Corollary 6.7; and Definition 3.1 (19 statements and one definition). Remark 3.3 (the
+  means of the offspring laws, criticality iff `a = 1/2`) is also proved (`remark_3_3`). Outside
+  the scope: Remark 3.7 (an attribution, with no content to state); Remark 5.2 (the arithmetic
+  `2(1 + 1/(3/2)) = 10/3` on the exponent of the Boltzmann analogue of Theorem 1.1, itself not
+  formalized; that analogue's constant `2·3^{1/6}/Γ(−2/3)²` inherits the `192√3` error of
+  Proposition 5.1 (D5), its exponent is unaffected); the Boltzmann analogues of §5.1 (of
+  Theorem 1.1, and the claim that Theorems 1.2 and 1.3 hold for Boltzmann triangulations); the
+  type II results of §5.2; and the conjecture of §5.3.
 - **Self-containment:** no result cited by the paper is taken as a hypothesis. The type I UIPT is
   constructed as the local limit of uniform triangulations of the sphere; the facts the paper
   quotes from Angel (finiteness of the interface, exactly one finite hull) are proved, as is the
@@ -49,26 +55,35 @@ correspondence record of the formalization, not a log of Lean edits.
   random-stable-looptrees (Lake package `looptrees`) at tag `v1.0.2`; all dependencies locked in
   `lake-manifest.json`.
 
-Every in-scope result is covered by a proved Lean declaration (table below); the 55 declarations
-of `PercolationLooptrees/Statements/` (the numbered results, their joint and boundary-case
-companions, and the supporting statements listed below) are all proved. Eight statements are
-proved in corrected form because they are false as printed (D1–D8); Lemma 4.3 is proved in a
-vertex-metric form (D9).
+Every in-scope result is covered by a proved Lean declaration (table below); the 56 declarations
+of `PercolationLooptrees/Statements/` (the numbered results, Remark 3.3, their joint and
+boundary-case companions, and the supporting statements listed below) are all proved. Eight
+statements are proved in corrected form because they are false as printed (D1–D8); Lemma 4.3 is
+proved in a vertex-metric form (D9).
+
+**Which declaration is the paper's statement.** The paper states Theorem 1.1 and Propositions
+4.2 and 5.1 for the laws conditioned on nice. `theorem_1_1` is the conditioned form (the paper's
+statement) and `theorem_1_1_joint` the joint one. For the propositions the unsuffixed names are
+the joint forms: `proposition_4_2` and `proposition_5_1` give `P(nice, ·)`, and the paper's
+statements are `proposition_4_2_conditioned` and `proposition_5_1_conditioned`.
 
 ### Layout
 
 - `PercolationLooptrees/Statements/`: the statements, by section: `Section1.lean` (Theorems 1.2,
-  1.3), `Section3.lean` (Propositions 3.2, 3.4), `Section3Trees.lean` (Lemma 3.5, Proposition
-  3.6), `Section4.lean` (Propositions 2.1, 4.1, 4.2, 5.1, Theorem 1.1, the UIPT and its
-  percolation), `Lemma4_3.lean`, `Section6.lean` (Section 6).
+  1.3), `Section3.lean` (Propositions 3.2, 3.4), `Remark3_3.lean`, `Section3Trees.lean` (Lemma
+  3.5, Proposition 3.6), `Section4.lean` (Propositions 2.1, 4.1, 4.2, 5.1, Theorem 1.1, the UIPT
+  and its percolation), `Lemma4_3.lean`, `Section6.lean` (Section 6).
 - `PercolationLooptrees/Defs/`: the definitions (local maps, percolation and hulls, the UIPT and
   Boltzmann laws, `Q_a` and the objects of Section 3, scaling limits, the appendix).
 - `PercolationLooptrees/Proofs/<Result>.lean`: the proof of each statement, called by the
   statement's body; `Proofs/Shared/`: developments shared by several proofs (peeling construction
   of the UIPT, realizations, hulls, interfaces and necklaces, enumeration, tilting).
 - `PercolationLooptreesChallenge.lean` with `PercolationLooptreesChallenge/` (Mathlib only) and
-  `PercolationLooptreesSolution.lean`: the Comparator pair (see "Comparator targets and
-  Challenge").
+  `PercolationLooptreesSolution.lean`, under the root `comparator.json`: the full local Comparator
+  check, not a Palomar entry (see "Full local Challenge").
+- `palomar/E1`, `palomar/E2a`, `palomar/E2b`, `palomar/E3`: the four Palomar entries, each a
+  single-file Challenge with its Solution, `comparator.json` and `formalization.yaml`, and
+  `palomar/local_compare.py` (see "Palomar entries").
 
 ## Result correspondence
 
@@ -87,6 +102,7 @@ The proof modules are under `PercolationLooptrees/Proofs/`.
 | Prop 2.1 | necklace surgery | §2.2 | `proposition_2_1` (finite or infinite maps); `proposition_2_1_finite`; `proposition_2_1_weighted`; `card_necklace` | Complete | New here (`Proposition21*`, `Shared/NecklaceDecompose`, `Shared/NecklaceGlue`, `Shared/Interface*`, `Shared/Hull*`) | Bijection stated with `Set.BijOn` (E4); the weighted form is the first display of the proof of Proposition 4.2 |
 | Def 3.1 | `Q_a` | §3.1 | `Q` (`Defs/Exposure.lean`) | Definition | — | `Qhull a = Q a + r_c a·δ_†` for hulls that may be `†` (E5) |
 | Prop 3.2 | law of `Tree(T)` under `Q_a` | §3.1 | `proposition_3_2` | Complete, corrected range | Library `scoopTree_gwQ`, with the identification of the weights (`Proposition3_2`) | `|t| ≥ 2` (D3) |
+| Rem 3.3 | `m• = 1/γ`, `m∘_a = γ/(2a)`; critical iff `a = 1/2` | §3.1 | `remark_3_3` | Complete | New here (`Remark3_3`): Krikun's generating function of `q_k` (library) and an Abel-type limit for `Σ k q_k = 1/24` | Not in the declared scope; proved in addition |
 | Prop 3.4 | `Q_a(𝕋_{n,p}) ∼ K_a(p) n^{−5/2}`; `φ(k) ∼ (4/9)√(6/π) k³` | §3.1 | `proposition_3_4` | Complete | New here (`Proposition3_4`, `Shared/Enumeration`): scoop decomposition, Lemma 3.5, enumeration asymptotics from Stirling's formula | |
 | Lem 3.5 | convolution of power-law sequences | §3.1 | `lemma_3_5` | Complete | New here: induction on `k`, Tannery's theorem for two factors | |
 | Prop 3.6 | Janson–Stefánsson: `GW_{ρ,μ} ∘ 𝒢^{−1} = GW_ν` | §3.2 | `proposition_3_6` | Complete | Library weight transport under `jsCollapseEquiv` | Stated pointwise on plane trees |
@@ -98,7 +114,7 @@ The proof modules are under `PercolationLooptrees/Proofs/`.
 | Lem 6.2 | `∫₀^∞ x^β p_1(−x) dx = Γ(β)/Γ(β/α)` | §6.1 | `lemma_6_2` | Complete | New here (`Lemma6_2`): Kendall's identity and the Laplace transform of the first passage time (library), instead of the series expansion of `p_1` | D11 |
 | Prop 6.3 | asymptotics for GW trees with `ρ_k ∼ C k^{−1−α}` | §6.2 | `proposition_6_3` | Complete, corrected constants in (ii), (iii) | New here (`Proposition6_3`), along the paper's proof: Lemma 6.5, Theorem 6.4, Lemmas 6.1, 6.2, and dominated convergence with the domination from the library's exponential bound `Scalar.exists_walkProb_neg_le_exp` (the role of Lemma 6.6 in the paper) | D7; `M = Γ(1+s)/(αΓ(1+s/α))` covers `s ∈ (−1,0]` (D11) |
 | Th 6.4 | local limit theorem | §6.2 | `theorem_6_4` | Complete | New here (`Theorem6_4`), from the library's abstract local limit theorem and stable attraction results, and the tail-to-attraction step of random-stable-looptrees | Paper cites Ibragimov–Linnik; `c > 0` read as `C > 0` (D12) |
-| Lem 6.5 | (i) `GW_ρ(|τ| = n) = P(S_n = n−1)/n`; (ii) additive functionals | §6.2 | `lemma_6_5` | Complete | New here (`Lemma6_5`), with the library's cyclic-lemma identity | |
+| Lem 6.5 | (i) `GW_ρ(|τ| = n) = P(S_n = n−1)/n`; (ii) additive functionals | §6.2 | `lemma_6_5` | Complete | New here (`Lemma6_5`), with the library's cyclic-lemma identity | The sum in (ii) runs over `0 ≤ k < n`, the exact support of `S_1` given `S_n = n − 1` (docstring) |
 | Lem 6.6 | `P(S_N = N−k) ≤ c₁ N^{−1/α} e^{−c₂k^α/N}` | §6.2 | `lemma_6_6` | Complete, corrected hypothesis | New here (`Lemma6_6`): Fourier inversion on the unit circle and a Chernoff bound, instead of the contour integral | D6; stated for `k ≤ N` (for `k > N` the probability is `0`) |
 | Cor 6.7 | asymptotics for the two-type tree at `a = 1/2` | §6.2 | `corollary_6_7` | Complete, corrected second constant | New here (`Corollary6_7`): explicit `q_k` and `φ`, Proposition 3.6, Proposition 6.3 with `α = 3/2`, `β = 3` | D8 |
 
@@ -263,6 +279,8 @@ are restated, with Mathlib imports only, in the Challenge.
   the underlying simple graphs (`lemma_4_3_simpleGraph`).
 - **Reason:** the proof of Theorem 1.2 uses only the identification of the metric spaces; edge
   multiplicities (doubled exterior edges, loops) do not change graph distances.
+- **Other encodings:** the three statements keep the hypothesis that `T` is a triangulation,
+  which their proofs do not use; they hold for every raw boundary map.
 - **Classification:** formalization choice (weaker statement). **Equality of the multigraphs is
   not formalized.**
 
@@ -333,29 +351,36 @@ printed. Lemma 4.3 is proved in the weaker vertex-metric form (D9), which is wha
 
 ## Verification and assumptions
 
-- **Checked revision:** the Lean sources, `comparator.json`, `lakefile.toml`, `lake-manifest.json`
-  and `lean-toolchain` of the first commit of this repository, unchanged since (later commits
-  change documentation only). Lean `v4.35.0`, Mathlib `v4.35.0`, random-trees `v1.1.0`,
-  random-stable-looptrees `v1.0.2`, as pinned.
-- **Build:** passed (10 December 2026): `PercolationLooptrees`, `PercolationLooptreesChallenge`
-  and `PercolationLooptreesSolution` build with no warnings (5837 jobs). The repository's CI
-  workflow (build with warnings as errors, Challenge elaboration, axiom check of the 55 statement
-  declarations) has not run yet.
-- **Axioms:** the nine Comparator targets and their whole dependency closure use only
-  `propext`, `Classical.choice` and `Quot.sound` (checked by the Comparator run below). Every
+- **Checked revision:** the commit that contains this report. Lean `v4.35.0`, Mathlib `v4.35.0`,
+  random-trees `v1.1.0`, random-stable-looptrees `v1.0.2`, as pinned. Since the first commit of
+  this repository the Lean sources gained Remark 3.3 (`Statements/Remark3_3.lean`,
+  `Proofs/Remark3_3.lean`), the docstrings of Lemmas 6.5 and 6.6 now state the summation range and
+  the hypothesis `k ≤ N`, two module docstrings (`Defs/UIPT.lean`, `Statements/Section4.lean`) lost
+  stale wording, and the four Palomar entries were added under `palomar/`. No previously existing
+  declaration changed.
+- **Build:** passed (10 December 2026): `PercolationLooptrees`, `PercolationLooptreesChallenge`,
+  `PercolationLooptreesSolution` and the Challenges and Solutions of the four Palomar entries
+  build with no warnings (5847 jobs). The repository's CI workflow (build with warnings as
+  errors, elaboration of the Challenges, axiom check of the 56 statement declarations) has not
+  run yet.
+- **Axioms:** the nine targets of the full local check and their whole dependency closure use
+  only `propext`, `Classical.choice` and `Quot.sound` (checked by the Comparator run below). Every
   statement declaration had the same axiom check during development; on this repository the
-  check of all 55 is the CI step, which has not run yet.
+  check of all 56 is the CI step, which has not run yet.
 - **Semantic dependencies:** E1–E8 above.
 - **Statement preservation:** the statements were approved by I. Kortchemski, then fixed; every
-  proof was checked against the fixed statements. Comments in proof files were edited for
-  publication; no declaration changed.
-- **Comparator:** passed (local run, 10 December 2026: statement comparison, axiom check,
+  proof was checked against the fixed statements. Comments in proof files and module
+  docstrings were edited for publication; no declaration changed.
+- **Comparator, full local check:** passed (local run, 10 December 2026, on the sources of the
+  first commit, whose declarations are unchanged here: statement comparison, axiom check,
   `leanchecker` and NanoDa replay). The Mathlib-only Challenge was compared with
   `PercolationLooptreesSolution.lean` under `comparator.json`: the nine statements, the theorem
   `BGW.Skorokhod.dist_eq_j1Dist`, the 175 construction holes and the definition hole. The
   statements and all reachable constants match, and only permitted axioms are used. This is a
   local run of the same tools, without the Linux sandbox of `lake comparator`, not the official
   Palomar report.
+- **Comparator, Palomar entries:** the local runs of the four entries at this commit are not
+  recorded in this report yet; the official Palomar preflight has not been run.
 - **Kernel replay:** passed: the local Comparator run replayed the Solution's declarations in
   the kernel with `leanchecker` and with NanoDa, both without error.
 
@@ -363,9 +388,11 @@ Building and kernel checking show that the Lean statements are proved from the l
 they do not show that the statements say what the paper says, and a Challenge and a Solution can
 share a misreading of the paper.
 
-## Comparator targets and Challenge
+## Full local Challenge
 
-The Comparator targets are nine declarations:
+The repository's full local Comparator check is not a Palomar entry: its Challenge, split over
+36 files, exceeds the size limit of a Palomar Challenge (see "Palomar entries" below). Its
+targets are nine declarations:
 
 | Paper | Declaration |
 | --- | --- |
@@ -397,6 +424,70 @@ holes as compared theorems, and the definition hole. `PercolationLooptreesSoluti
 not import the Challenge. The other results are proved in the library `PercolationLooptrees` and
 mapped in the tables above; they are not Comparator targets.
 
+## Palomar entries
+
+Four entries, each a single Mathlib-only Challenge file in `palomar/<entry>/` with its Solution,
+`comparator.json` and `formalization.yaml`; the Lake libraries `PalomarE1`, `PalomarE2a`,
+`PalomarE2b`, `PalomarE3` build them. Sizes are from `wc` (limit 1,000 lines and 100 KiB).
+
+| Entry | Compared statements | Challenge | Compared theorems | Definition holes |
+| --- | --- | --- | ---: | ---: |
+| E1 | `theorem_1_1`, `theorem_1_1_joint`, `exists_uipt`, `IsUIPT.unique`, `exists_isBernoulliPercolation` | 508 lines, 25,556 bytes | 12 | 1 |
+| E2a | `theorem_1_2_supercritical`, `theorem_1_2_subcritical`, `exists_uipt`, `exists_isBernoulliPercolation` | 938 lines, 52,883 bytes | 62 | 4 |
+| E2b | `theorem_1_2_critical`, `exists_uipt`, `exists_isBernoulliPercolation` | 792 lines, 42,882 bytes | 38 | 4 |
+| E3 | `theorem_1_3` | 403 lines, 16,723 bytes | 13 | 0 |
+
+Each definition hole is a definition whose value is not compared, fixed by compared theorems
+(pins):
+
+- **`BGW.RandomMaps.ExposureBoundaryMap.exposedVertexCount`** (E1, E2a, E2b), the number of
+  exposed vertices of a map with boundary (in the library, the white vertices of its scoop tree).
+  Pin: the library's `exposedVertexCount_some_ofRaw`, `exposedVertexCount (some ⟨m, ofRaw R⟩) =
+  Nat.card R.ExteriorVertex`, which with the compared `BoundaryMap.ofRaw_surjective` fixes the
+  value on every map; the value at `†` is unconstrained and unused (`totalVertexCount none := 1`
+  is restated). It saves the scoop decomposition, about 600 lines of elaborated terms. The body's
+  `let _height := @Real.norm` only reproduces the library's definitional height, on which the
+  reducibility hint of `totalVertexCount` depends.
+- **`BGW.MetricMeasure.ScaledMetric.instMetricSpace`** (E2a, E2b), the metric `c·dist` with the
+  topology of the underlying space. Pin: the library's `ScaledMetric.dist_toScaled`; a metric
+  space structure is determined by its distance. Its body is `MetricSpace.ofDistTopology` with
+  that distance and `sorry` proofs, so that its topology is definitionally the original one.
+- **`SimpleGraph.Connected.metricSpace`** (E2a, E2b), the graph distance. Pin:
+  `PercolationLooptrees.Palomar.dist_connectedMetricSpace`, `dist x y = G.dist x y`, proved in
+  the Solutions by `rfl`.
+- **`BGW.Combinatorics.Dissection.scaledCrtGHLaw`** (E2a), the law of `c·𝒯_𝐞`, about 2,500
+  lines if restated. Pins: the library's `clockwiseDissection_gh_tendsto` (Curien–Haas–Kortchemski:
+  Boltzmann dissections with a critical offspring law, no unary offspring and an exponential
+  moment, rescaled by `√(q_k+1)`, converge to `scaledCrtGHLaw (c_μ)`), and
+  `PercolationLooptrees.Palomar.scaledCrtGHLaw_eq_map_ghScale`, `scaledCrtGHLaw c =
+  (scaledCrtGHLaw 1).map (ghScale c)`, proved in the Solution (about 25 lines) from the library's
+  coding of `c·𝒯_𝐞` by `c·𝐞`. The first fixes the law at `c_μ`, the second, since `ghScale c_μ` is
+  a homeomorphism, for every `c > 0`. Satisfiability of the first's hypotheses:
+  `PercolationLooptrees.Palomar.exists_admissible_offspring_crt`, proved in the Solution with the
+  offspring law of uniform dissections at `c = 1 − √2/2` and `q_k = k + 2`.
+- **`BGW.Looptrees.looptreeLaw`** (E2b), the law of `𝓛_θ`, about 450 lines if restated. Pin:
+  `Looptrees.Proofs.Corollary1_3.tendsto_dissectionGHLaw_seq`, Corollary 1.3 of *Random stable
+  looptrees* as proved in that formalization (Boltzmann dissections with tail `c k^{−α}`, rescaled
+  by `q_k^{−1/α}`, converge to `(c|Γ(1−α)|/μ(0))^{1/α}·𝓛_α`); scaling by a positive constant is
+  invertible. Satisfiability at `α = 3/2`:
+  `PercolationLooptrees.Palomar.exists_admissible_offspring_looptree`, proved in the Solution with
+  the law of tail `max(k,2)^{−3/2}/S` (the paper's `ν_{1/2}` has `ν_{1/2}(1) > 0` and does not
+  qualify).
+
+The limit laws of Theorem 1.2 are therefore identified by compared theorems independent of
+Theorem 1.2. Holes rejected in the design because they would empty or change a statement:
+`IsUIPT`, `IsBernoulliPercolation` (the hypotheses), `whiteHullLawGivenPerimeter`, `Ca`, `w`,
+`q`, `LocalMap.realize` and the hull definitions. The other compared theorems are construction
+facts used inside definitions, several declared explicitly because Lean would otherwise share
+`match` and proof auxiliaries within one file (the matcher `IsTriangulationWithBoundary.match_1`
+is written out). In E3 the tilt parameter `λ_a` is chosen by `Classical.epsilon`; its
+specification `tiltParam_spec` is proved in the repository but not compared in that entry.
+
+`python3 -I palomar/local_compare.py --config palomar/<entry>/comparator.json OUT` runs the same
+local comparison as `scripts/local_compare.py` for one entry. The manual workflow
+`.github/workflows/palomar.yml` runs Palomar's official verifier on one entry (the configuration
+path is an input); it has not been run.
+
 ## How the formalization was produced
 
 The author, I. Kortchemski, made the human decisions: the scope (every numbered result), the
@@ -417,8 +508,9 @@ total mass `√3/8` in D4 and the constants of D1, D5, D7, D8).
 No coverage obligation remains: every in-scope result has a proved declaration. Remaining items:
 
 1. **Lemma 4.3:** equality of the multigraphs (edge multiplicities) is not formalized (D9).
-2. **Comparator:** the official Palomar verification has not been run.
+2. **Comparator:** the local runs of the four Palomar entries at this commit are not recorded
+   here; the official Palomar verification has not been run.
 3. **Paper arguments:** the Lean proofs were not compared step by step with the paper's
    arguments; the routes that differ notably are listed under "Proof routes".
-4. **Remarks** 3.3, 3.7 and 5.2, the open questions and the heuristics of Section 5 are outside
-   the scope.
+4. **Outside the scope:** Remarks 3.7 and 5.2, the Boltzmann analogues of §5.1, the type II
+   results of §5.2 and the conjecture of §5.3 (see "Declared formalization scope").

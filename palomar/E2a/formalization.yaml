@@ -1,0 +1,220 @@
+# Metadata of Palomar entry E2a (Theorem 1.2 (i), (iii)), schema v0.4.
+version: v0.4
+project:
+  name: "Percolation on random triangulations and stable looptrees: Theorem 1.2 (i), (iii)"
+  description: >-
+    Theorem 1.2 (i) and (iii) of "Percolation on random triangulations and
+    stable looptrees" by Nicolas Curien and Igor Kortchemski, as printed, with a
+    Mathlib-only statement file. On the type I uniform infinite planar
+    triangulation (UIPT) with Bernoulli site percolation of parameter a, let
+    H°_a(n) be the hull of the white cluster of the origin conditioned on the
+    percolation being nice (the root edge goes from a white to a black vertex),
+    on its perimeter being n and on its being finite, and let ∂H°_a(n) be its
+    exterior vertices with the graph distance of its boundary. For
+    1/2 < a < 1, n^{−1}·∂H°_a(n) converges in distribution for the
+    Gromov–Hausdorff topology to the circle of length C_a
+    (PercolationLooptrees.theorem_1_2_supercritical); for 0 < a < 1/2,
+    n^{−1/2}·∂H°_a(n) converges to C_a·𝒯_𝐞, the tree coded by C_a times the
+    normalized Brownian excursion (PercolationLooptrees.theorem_1_2_subcritical).
+    In both cases C_a is the explicit constant of the paper's eq. (Ca), and its
+    positivity is part of the statement. The entry also compares the existence
+    of the UIPT and of its Bernoulli percolation, which show that the
+    hypotheses are satisfiable. This is one of four Palomar entries drawn from
+    the paper (E1: Theorem 1.1; E2a: Theorem 1.2 (i), (iii); E2b: Theorem 1.2
+    (ii); E3: Theorem 1.3); the repository proves all 19 numbered statements of
+    the paper.
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR]
+  msc2020: [60K35, 05C80, 60J80, 60D05, 05C10]
+sources:
+  - title: Percolation on random triangulations and stable looptrees
+    authors: [Nicolas Curien, Igor Kortchemski]
+    id: arXiv:1307.6818v3
+    type: paper
+    location: https://arxiv.org/abs/1307.6818v3
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Theorem 1.2 (i) and (iii) only. Published as Probab. Theory Related Fields
+      163 (2015), no. 1–2, 303–337, doi:10.1007/s00440-014-0593-5. The paper is
+      not redistributed in this repository and is not covered by the code
+      license.
+related_formalizations:
+  - id: palomar/E2b
+    relationship: related
+    note: >-
+      Sibling entry in this repository (palomar/E2b/formalization.yaml):
+      Theorem 1.2 (ii), split from this entry to fit the Challenge size limit.
+      Referenced by repository path until it has a registry identifier.
+  - id: palomar/E1
+    relationship: related
+    note: >-
+      Sibling entry in this repository (palomar/E1/formalization.yaml):
+      Theorem 1.1. Referenced by repository path until it has a registry
+      identifier.
+  - id: palomar/E3
+    relationship: related
+    note: >-
+      Sibling entry in this repository (palomar/E3/formalization.yaml):
+      Theorem 1.3, the behaviour of C_a near a = 1/2. Referenced by repository
+      path until it has a registry identifier.
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: uses
+    note: >-
+      The random-trees library by Igor Kortchemski (Apache-2.0), a Lake Git
+      dependency pinned at v1.1.0, commit 099711584b85c3fbd80ed0601fe9f370fe074f5f.
+      It supplies maps with boundary and their scooping, the
+      Janson–Stefánsson bijection, contracted looptrees, the Brownian
+      excursion and the tree it codes, Gromov–Hausdorff laws, and the scaling
+      limit of Boltzmann dissections (clockwiseDissection_gh_tendsto) used as a
+      pin here.
+  - id: https://github.com/igor-kortchemski/random-stable-looptrees
+    relationship: uses
+    note: >-
+      The published formalization of "Random stable looptrees" by Igor
+      Kortchemski (Apache-2.0), a Lake Git dependency of the repository pinned
+      at v1.0.2, commit 2a463e3e244c8fd31676d6b6dbb7047bdf497ab2. It is not
+      reached by the statements of this entry.
+status:
+  scope: >-
+    Compared with palomar/E2a/comparator.json: the Mathlib-only Challenge
+    palomar/E2a/PercolationLooptreesE2aChallenge.lean (938 lines, 52,883
+    bytes) against palomar/E2a/PercolationLooptreesE2aSolution.lean, which
+    imports PercolationLooptrees.Statements.Section1 and Section4 and proves
+    three statements of its own (below). 62 compared theorems: the statements
+    theorem_1_2_supercritical and theorem_1_2_subcritical; exists_uipt and
+    exists_isBernoulliPercolation; six pins and satisfiability facts
+    (below); and 52 construction facts used inside definitions. Four
+    definition holes (definition_names), each with its intended value and the
+    compared theorems that fix it. (1)
+    BGW.RandomMaps.ExposureBoundaryMap.exposedVertexCount, the number of
+    exposed (exterior) vertices of a map with boundary: pinned by
+    exposedVertexCount_some_ofRaw, exposedVertexCount (some ⟨m, ofRaw R⟩) =
+    Nat.card R.ExteriorVertex, on every map since every map is ofRaw R (the
+    compared BoundaryMap.ofRaw_surjective); its value at the vertex map † is
+    not used. (2) BGW.MetricMeasure.ScaledMetric.instMetricSpace, the metric
+    c·dist on a space X with the topology of X: pinned by the library theorem
+    ScaledMetric.dist_toScaled (the distance is c times that of X), and a
+    metric space structure is determined by its distance; the hole's body is
+    MetricSpace.ofDistTopology with that distance and sorry proofs, so that
+    its topology is definitionally that of X. (3)
+    SimpleGraph.Connected.metricSpace, the graph distance of a connected
+    graph: pinned by PercolationLooptrees.Palomar.dist_connectedMetricSpace,
+    dist x y = G.dist x y, proved in the Solution by rfl. (4)
+    BGW.Combinatorics.Dissection.scaledCrtGHLaw c, the law of the
+    Gromov–Hausdorff class of c·𝒯_𝐞 (too long to restate: about 2,500 lines
+    of elaborated terms through the Brownian bridge, the Vervaat transform and
+    the coding of trees): pinned by the library theorem
+    clockwiseDissection_gh_tendsto (Curien–Haas–Kortchemski: Boltzmann
+    dissections of the (q_k+1)-gon with a critical offspring law μ, μ(1) = 0,
+    having an exponential moment, with distances divided by √(q_k+1),
+    converge to scaledCrtGHLaw (c_μ) for an explicit c_μ > 0), together with
+    PercolationLooptrees.Palomar.scaledCrtGHLaw_eq_map_ghScale, scaledCrtGHLaw c
+    = (scaledCrtGHLaw 1).map (ghScale c), proved in the Solution from the
+    library's coding of c·𝒯_𝐞 by c·𝐞. By uniqueness of limits the first fixes
+    scaledCrtGHLaw at c_μ, and since ghScale c_μ is a homeomorphism the second
+    then fixes it for every c > 0, including c = C_a. Satisfiability of the
+    pin's hypotheses: PercolationLooptrees.Palomar.exists_admissible_offspring_crt,
+    proved in the Solution with the offspring law of uniform dissections
+    (μ(0) = (1 − 2c)/(1 − c), μ(1) = 0, μ(k+2) = c^{k+1}, c = 1 − √2/2) and
+    q_k = k + 2. The identification of the limit therefore does not rest on
+    Theorem 1.2 itself. Technical spellings that change no value: the `let
+    _height := @Real.norm` in exposedVertexCount (it reproduces the library's
+    definitional height), the explicit match auxiliary
+    IsTriangulationWithBoundary.match_1, and construction facts declared
+    explicitly because Lean would otherwise share proof auxiliaries within one
+    file. The repository's other results, and the full Challenge of
+    PercolationLooptreesChallenge (a local check, not a Palomar entry), are
+    described in the root formalization.yaml.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: PercolationLooptrees.theorem_1_2_supercritical
+      file: PercolationLooptrees/Statements/Section1.lean
+      comparator_config: palomar/E2a/comparator.json
+    - declaration: PercolationLooptrees.theorem_1_2_subcritical
+      file: PercolationLooptrees/Statements/Section1.lean
+      comparator_config: palomar/E2a/comparator.json
+    - declaration: PercolationLooptrees.exists_uipt
+      file: PercolationLooptrees/Statements/Section4.lean
+      comparator_config: palomar/E2a/comparator.json
+    - declaration: PercolationLooptrees.exists_isBernoulliPercolation
+      file: PercolationLooptrees/Statements/Section4.lean
+      comparator_config: palomar/E2a/comparator.json
+    - declaration: PercolationLooptrees.Palomar.scaledCrtGHLaw_eq_map_ghScale
+      file: palomar/E2a/PercolationLooptreesE2aSolution.lean
+      comparator_config: palomar/E2a/comparator.json
+    - declaration: PercolationLooptrees.Palomar.exists_admissible_offspring_crt
+      file: palomar/E2a/PercolationLooptreesE2aSolution.lean
+      comparator_config: palomar/E2a/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [claude-opus-5-5, claude-sonnet-5-5, moonshotai/kimi-k3.1-pro, gpt-6.2-sol, gpt-6.2-astra, gemini-4-carbon]
+      framework: >-
+        Claude Code coordinator with Claude, Kimi (through Open Math OS) and
+        GPT-6.2 Sol (through Codex) workers
+      tool_setup: >-
+        Lean 4.35.0, Mathlib v4.35.0, random-trees-lean v1.1.0 and
+        random-stable-looptrees v1.0.2. Statements were drafted and reviewed by
+        agents, each blind and separately by GPT-6.2 Astra and Gemini 4 Carbon;
+        the author reviewed and approved them before they were fixed. Every proof
+        was checked against these statements and re-audited by an independent
+        reviewer. The single-file Challenge, its holes and pins, and the
+        Solution's proofs of the pins were written by an agent; the author
+        chose the split into four entries.
+      prompting_notes: >-
+        Formalize every numbered statement of the paper, preserving hypotheses,
+        quantifiers and boundary cases, with no cited result as a hypothesis;
+        when a printed statement is false, prove the corrected statement and
+        record the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, a coauthor of the paper. Agent audits are
+    not human peer review, and no human line-by-line review of the proofs is
+    claimed.
+fidelity:
+  divergences: >-
+    Theorem 1.2 (i) and (iii) hold as printed. The paper asserts the existence
+    of positive constants C_a; the Lean statements use the explicit C_a of eq.
+    (Ca), which the paper's proof produces, and assert C_a > 0 (for a < 1/2 the
+    constant uses σ̃_a², as in eq. (Ca); the end of the paper's proof misprints
+    σ̃_a). 𝒞_1 scaled by C_a is the circle of length C_a; 𝒯_𝐞 is the tree coded
+    by the normalized Brownian excursion (half of Aldous' CRT). The UIPT is
+    defined by the local convergence of Curien's balls, equivalent to the
+    paper's; the law of H°_a(n) is defined through its masses; convergence in
+    distribution is that of the integrals of bounded continuous functions on
+    the Gromov–Hausdorff space. FORMALIZATION_REPORT.md records every
+    difference.
+review:
+  status: agent-audited; statements reviewed and approved by the author; proofs kernel-checked, not human-reviewed
+  reviewers:
+    - GPT-6.2 Astra statement review
+    - Gemini 4 Carbon statement review
+    - Claude proof re-audit agents
+  notes: >-
+    The compared statements are those of the repository, which the author
+    reviewed and approved. The local Comparator run of this entry is run separately and
+    recorded in the README; the official Palomar preflight has not been run.
+alignment:
+  namespace: PercolationLooptrees
+  statements:
+    - source: Theorem 1.2 (i)
+      lean: PercolationLooptrees.theorem_1_2_supercritical
+      module: PercolationLooptrees.Statements.Section1
+      status: proved
+      note: Also asserts C_a > 0.
+    - source: Theorem 1.2 (iii)
+      lean: PercolationLooptrees.theorem_1_2_subcritical
+      module: PercolationLooptrees.Statements.Section1
+      status: proved
+      note: Also asserts C_a > 0.
+acknowledgements: >-
+  Lean, Mathlib, the random-trees library and the random-stable-looptrees
+  formalization.

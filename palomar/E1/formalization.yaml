@@ -1,0 +1,194 @@
+# Metadata of Palomar entry E1 (Theorem 1.1), schema v0.4.
+version: v0.4
+project:
+  name: "Percolation on random triangulations and stable looptrees: Theorem 1.1"
+  description: >-
+    Theorem 1.1 of "Percolation on random triangulations and stable looptrees"
+    by Nicolas Curien and Igor Kortchemski, in corrected form, with a
+    Mathlib-only statement file. Let T_∞ be the type I uniform infinite planar
+    triangulation (UIPT; loops and multiple edges allowed) with Bernoulli site
+    percolation of parameter 1/2, and call the percolation nice when the root
+    edge goes from a white to a black vertex. Let #∂H° be the perimeter of the
+    hull of the white cluster of the origin. Conditionally on nice,
+    P(#∂H° = n) ∼ 4·3^{1/6}/Γ(−2/3)² · n^{−4/3} as n → ∞
+    (PercolationLooptrees.theorem_1_1), and jointly with nice,
+    P(nice, #∂H° = n) ∼ 3^{2/3}/(2Γ(−2/3)²) · n^{−4/3}
+    (PercolationLooptrees.theorem_1_1_joint). The paper prints the constant
+    3/(2|Γ(−2/3)|³); it inherits two errors of the paper (the normalisation of
+    Proposition 4.2 and the second constant of Corollary 6.7); the exponent
+    −4/3 is as printed. The UIPT and its percolation are characterized by the
+    laws of their balls; the entry also compares the existence of the UIPT
+    (local limit of uniform triangulations of the sphere), the uniqueness of
+    its law, and the existence of Bernoulli site percolation on it, which show
+    that the hypotheses of Theorem 1.1 are satisfiable and determine the laws.
+    This is one of four Palomar entries drawn from the paper (E1: Theorem 1.1;
+    E2a: Theorem 1.2 (i), (iii); E2b: Theorem 1.2 (ii); E3: Theorem 1.3); the
+    repository proves all 19 numbered statements of the paper.
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR]
+  msc2020: [60K35, 05C80, 60J80, 60D05, 05C10]
+sources:
+  - title: Percolation on random triangulations and stable looptrees
+    authors: [Nicolas Curien, Igor Kortchemski]
+    id: arXiv:1307.6818v3
+    type: paper
+    location: https://arxiv.org/abs/1307.6818v3
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Theorem 1.1 only, in corrected form. Published as Probab. Theory Related
+      Fields 163 (2015), no. 1–2, 303–337, doi:10.1007/s00440-014-0593-5. The
+      paper is not redistributed in this repository and is not covered by the
+      code license. The correction is justified in FORMALIZATION_REPORT.md (D1,
+      with D4 and D8).
+related_formalizations:
+  - id: palomar/E2a
+    relationship: related
+    note: >-
+      Sibling entry in this repository (palomar/E2a/formalization.yaml):
+      Theorem 1.2 (i), (iii). Same library and definitions of the UIPT and its
+      percolation. Referenced by repository path until it has a registry
+      identifier.
+  - id: palomar/E2b
+    relationship: related
+    note: >-
+      Sibling entry in this repository (palomar/E2b/formalization.yaml):
+      Theorem 1.2 (ii). Referenced by repository path until it has a registry
+      identifier.
+  - id: palomar/E3
+    relationship: related
+    note: >-
+      Sibling entry in this repository (palomar/E3/formalization.yaml):
+      Theorem 1.3. Referenced by repository path until it has a registry
+      identifier.
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: uses
+    note: >-
+      The random-trees library by Igor Kortchemski (Apache-2.0), a Lake Git
+      dependency pinned at v1.1.0, commit 099711584b85c3fbd80ed0601fe9f370fe074f5f:
+      maps with boundary and their scooping, Krikun's enumeration, stable
+      local limit theorems. The Challenge restates the definitions it needs.
+  - id: https://github.com/igor-kortchemski/random-stable-looptrees
+    relationship: uses
+    note: >-
+      The published formalization of "Random stable looptrees" by Igor
+      Kortchemski (Apache-2.0), a Lake Git dependency of the repository pinned
+      at v1.0.2, commit 2a463e3e244c8fd31676d6b6dbb7047bdf497ab2. It is not
+      reached by the statements of this entry.
+status:
+  scope: >-
+    Compared with palomar/E1/comparator.json: the Mathlib-only Challenge
+    palomar/E1/PercolationLooptreesE1Challenge.lean (508 lines, 25,556 bytes)
+    against palomar/E1/PercolationLooptreesE1Solution.lean, which imports
+    PercolationLooptrees.Statements.Section1 and Section4 and adds no proof. 12
+    compared theorems: the statements theorem_1_1 and theorem_1_1_joint; the
+    existence and uniqueness of the UIPT and the existence of Bernoulli
+    percolation (exists_uipt, IsUIPT.unique, exists_isBernoulliPercolation);
+    the pin BGW.RandomMaps.ExposureBoundaryMap.exposedVertexCount_some_ofRaw;
+    and six construction facts used inside definitions
+    (rawBoundaryMapIso_equivalence, BoundaryMap.ofRaw_surjective, the
+    invariance under isomorphism of the perimeter, of the number of inner
+    vertices and of being a triangulation, LocalMap.realize._proof_1). One
+    definition hole (definition_names):
+    BGW.RandomMaps.ExposureBoundaryMap.exposedVertexCount, whose intended value
+    is the number of exposed (exterior) vertices of a map with boundary (in the
+    library, the number of white vertices of its scoop tree). It is pinned by
+    the compared theorem exposedVertexCount_some_ofRaw,
+    exposedVertexCount (some ⟨m, ofRaw R⟩) = Nat.card R.ExteriorVertex, and
+    since every map is ofRaw R (the compared BoundaryMap.ofRaw_surjective)
+    this fixes its value on every map; its value at the vertex map † (none) is
+    not constrained and is not used (totalVertexCount none := 1 is restated
+    directly). The hole avoids restating the scoop decomposition, about 600
+    lines of elaborated terms. Two technical spellings do not change any
+    value: the hole's body contains `let _height := @Real.norm`, which only
+    reproduces the library's definitional height (the reducibility hint of
+    totalVertexCount depends on it), and the match auxiliary
+    IsTriangulationWithBoundary.match_1 is written out, because in one file
+    Lean would reuse an identical matcher from another definition. The
+    repository's other results, and the full Challenge of
+    PercolationLooptreesChallenge (a local check, not a Palomar entry), are
+    described in the root formalization.yaml.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: PercolationLooptrees.theorem_1_1
+      file: PercolationLooptrees/Statements/Section4.lean
+      comparator_config: palomar/E1/comparator.json
+    - declaration: PercolationLooptrees.theorem_1_1_joint
+      file: PercolationLooptrees/Statements/Section4.lean
+      comparator_config: palomar/E1/comparator.json
+    - declaration: PercolationLooptrees.exists_uipt
+      file: PercolationLooptrees/Statements/Section4.lean
+      comparator_config: palomar/E1/comparator.json
+    - declaration: PercolationLooptrees.IsUIPT.unique
+      file: PercolationLooptrees/Statements/Section4.lean
+      comparator_config: palomar/E1/comparator.json
+    - declaration: PercolationLooptrees.exists_isBernoulliPercolation
+      file: PercolationLooptrees/Statements/Section4.lean
+      comparator_config: palomar/E1/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [claude-opus-5-5, claude-sonnet-5-5, moonshotai/kimi-k3.1-pro, gpt-6.2-sol, gpt-6.2-astra, gemini-4-carbon]
+      framework: >-
+        Claude Code coordinator with Claude, Kimi (through Open Math OS) and
+        GPT-6.2 Sol (through Codex) workers
+      tool_setup: >-
+        Lean 4.35.0, Mathlib v4.35.0, random-trees-lean v1.1.0 and
+        random-stable-looptrees v1.0.2. Statements were drafted and reviewed by
+        agents, each blind and separately by GPT-6.2 Astra and Gemini 4 Carbon;
+        the author reviewed and approved them before they were fixed. Every proof
+        was checked against these statements and re-audited by an independent
+        reviewer. The single-file Challenge, with its hole and pin, was
+        written by an agent from the repository's full Challenge; the author
+        chose the split into four entries.
+      prompting_notes: >-
+        Formalize every numbered statement of the paper, preserving hypotheses,
+        quantifiers and boundary cases, with no cited result as a hypothesis;
+        when a printed statement is false, prove the corrected statement and
+        record the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, a coauthor of the paper. The errors of the
+    paper were found by an audit by GPT-6.2 Astra and checked by a second model,
+    numerically where possible. Agent audits are not human peer review, and no
+    human line-by-line review of the proofs is claimed.
+fidelity:
+  divergences: >-
+    The constant is corrected: 4·3^{1/6}/Γ(−2/3)² ≈ 0.2975 given nice, instead
+    of the printed 3/(2|Γ(−2/3)|³) ≈ 0.0231; the exponent is unchanged. The
+    paper's Proposition 4.2 computes the joint probability with the event nice
+    but states it for the conditioned law (a factor 1/P(nice) = 8/√3 at
+    a = 1/2), and the second constant of its Corollary 6.7 is wrong; Theorem
+    1.1 inherits both. The UIPT is defined by the local convergence of
+    Curien's balls [T_N]_r, equivalent to the paper's balls B_r; perimeters
+    take values in ℕ∪{∞}, and the conditioning on nice is
+    ProbabilityTheory.cond. FORMALIZATION_REPORT.md records every difference.
+review:
+  status: agent-audited; statements reviewed and approved by the author; proofs kernel-checked, not human-reviewed
+  reviewers:
+    - GPT-6.2 Astra statement review
+    - Gemini 4 Carbon statement review
+    - Claude proof re-audit agents
+  notes: >-
+    The compared statements are those of the repository, which the author
+    reviewed and approved. The local Comparator run of this entry is run
+    separately and recorded in the README; the official Palomar preflight has
+    not been run.
+alignment:
+  namespace: PercolationLooptrees
+  statements:
+    - source: Theorem 1.1
+      lean: PercolationLooptrees.theorem_1_1, PercolationLooptrees.theorem_1_1_joint
+      module: PercolationLooptrees.Statements.Section4
+      status: proved in corrected form
+      note: Constant 4·3^{1/6}/Γ(−2/3)² given nice (the paper's statement); 3^{2/3}/(2Γ(−2/3)²) jointly with nice.
+acknowledgements: >-
+  Lean, Mathlib, the random-trees library and the random-stable-looptrees
+  formalization.

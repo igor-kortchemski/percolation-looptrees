@@ -1,0 +1,159 @@
+# Metadata of Palomar entry E3 (Theorem 1.3), schema v0.4.
+version: v0.4
+project:
+  name: "Percolation on random triangulations and stable looptrees: Theorem 1.3"
+  description: >-
+    Theorem 1.3 of "Percolation on random triangulations and stable looptrees"
+    by Nicolas Curien and Igor Kortchemski, as printed, with a Mathlib-only
+    statement file and no definition hole. It gives the behaviour near the
+    critical parameter a = 1/2 of the constants C_a of Theorem 1.2 (the scaling
+    constants of the boundary of the percolation hull on the uniform infinite
+    planar triangulation): C_a ∼ (2/√3)(a − 1/2) as a ↓ 1/2, and
+    C_a ∼ (3^{3/4}/8)(1/2 − a)^{−1/2} as a ↑ 1/2
+    (PercolationLooptrees.theorem_1_3). C_a is the explicit constant of the
+    paper's eq. (Ca): C_a = (2a − 1)/(√3 − 1 + 2a) for 1/2 < a < 1, and
+    C_a = (2/σ̃_a)·(1/4)(σ̃_a² + ν̃_a(2ℤ₊)) for 0 < a < 1/2, where ν̃_a is the
+    critical exponential tilt of the offspring law ν_a and σ̃_a² its variance.
+    ν_a is built from the weights q_k, which count rooted triangulations with
+    a simple boundary; the Challenge restates these counts, the maps with
+    boundary they count, ν_a, its tilt and C_a. This is one of four Palomar
+    entries drawn from the paper (E1: Theorem 1.1; E2a: Theorem 1.2 (i), (iii);
+    E2b: Theorem 1.2 (ii); E3: Theorem 1.3); the repository proves all 19
+    numbered statements of the paper.
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR]
+  msc2020: [60K35, 05C80, 60J80, 60D05, 05C10]
+sources:
+  - title: Percolation on random triangulations and stable looptrees
+    authors: [Nicolas Curien, Igor Kortchemski]
+    id: arXiv:1307.6818v3
+    type: paper
+    location: https://arxiv.org/abs/1307.6818v3
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Theorem 1.3 only. Published as Probab. Theory Related Fields 163 (2015),
+      no. 1–2, 303–337, doi:10.1007/s00440-014-0593-5. The paper is not
+      redistributed in this repository and is not covered by the code license.
+related_formalizations:
+  - id: palomar/E2a
+    relationship: related
+    note: >-
+      Sibling entry in this repository (palomar/E2a/formalization.yaml):
+      Theorem 1.2 (i), (iii), the scaling limits whose constants C_a this entry
+      studies. Referenced by repository path until it has a registry
+      identifier.
+  - id: palomar/E2b
+    relationship: related
+    note: >-
+      Sibling entry in this repository (palomar/E2b/formalization.yaml):
+      Theorem 1.2 (ii). Referenced by repository path until it has a registry
+      identifier.
+  - id: palomar/E1
+    relationship: related
+    note: >-
+      Sibling entry in this repository (palomar/E1/formalization.yaml):
+      Theorem 1.1. Referenced by repository path until it has a registry
+      identifier.
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: uses
+    note: >-
+      The random-trees library by Igor Kortchemski (Apache-2.0), a Lake Git
+      dependency pinned at v1.1.0, commit 099711584b85c3fbd80ed0601fe9f370fe074f5f:
+      maps with boundary and Krikun's enumeration of triangulations with a
+      simple boundary.
+  - id: https://github.com/igor-kortchemski/random-stable-looptrees
+    relationship: uses
+    note: >-
+      The published formalization of "Random stable looptrees" by Igor
+      Kortchemski (Apache-2.0), a Lake Git dependency of the repository pinned
+      at v1.0.2, commit 2a463e3e244c8fd31676d6b6dbb7047bdf497ab2. It is not
+      reached by the statement of this entry.
+status:
+  scope: >-
+    Compared with palomar/E3/comparator.json: the Mathlib-only Challenge
+    palomar/E3/PercolationLooptreesE3Challenge.lean (403 lines, 16,723 bytes)
+    against palomar/E3/PercolationLooptreesE3Solution.lean, which imports
+    PercolationLooptrees.Statements.Section1 and adds no proof. 13 compared
+    theorems: the statement theorem_1_3; five construction facts making the
+    map invariants well defined on isomorphism classes
+    (rawBoundaryMapIso_equivalence and the invariance under isomorphism of the
+    perimeter, of having a simple boundary, of the number of inner vertices
+    and of being a triangulation); and seven Nat.AtLeastTwo proofs carried by
+    the numerals 2, 3, 4, 12 and 432 of the definitions (rc, gammaC, xi, q,
+    Ca). There is no definition hole: every definition the statement reaches
+    is restated with its body. The tilt parameter λ_a of ν̃_a (eq. def:lambdaa
+    of the paper) is chosen by Classical.epsilon among the λ ∈ (0,1) with
+    λF_a'(λ) = F_a(λ); its existence for 0 < a < 1/2, and the criticality and
+    positive variance of ν̃_a, are proved in the repository
+    (PercolationLooptrees.tiltParam_spec) but are not compared in this entry.
+    The value C_{1/2} = 0 is a convention and does not enter the one-sided
+    limits. The repository's other results, and the full Challenge of
+    PercolationLooptreesChallenge (a local check, not a Palomar entry), are
+    described in the root formalization.yaml.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: PercolationLooptrees.theorem_1_3
+      file: PercolationLooptrees/Statements/Section1.lean
+      comparator_config: palomar/E3/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [claude-opus-5-5, claude-sonnet-5-5, moonshotai/kimi-k3.1-pro, gpt-6.2-sol, gpt-6.2-astra, gemini-4-carbon]
+      framework: >-
+        Claude Code coordinator with Claude, Kimi (through Open Math OS) and
+        GPT-6.2 Sol (through Codex) workers
+      tool_setup: >-
+        Lean 4.35.0, Mathlib v4.35.0, random-trees-lean v1.1.0 and
+        random-stable-looptrees v1.0.2. Statements were drafted and reviewed by
+        agents, each blind and separately by GPT-6.2 Astra and Gemini 4 Carbon;
+        the author reviewed and approved them before they were fixed. Every proof
+        was checked against these statements and re-audited by an independent
+        reviewer. The single-file Challenge was written by an agent from the
+        repository's full Challenge.
+      prompting_notes: >-
+        Formalize every numbered statement of the paper, preserving hypotheses,
+        quantifiers and boundary cases, with no cited result as a hypothesis;
+        when a printed statement is false, prove the corrected statement and
+        record the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, a coauthor of the paper. Agent audits are
+    not human peer review, and no human line-by-line review of the proofs is
+    claimed.
+fidelity:
+  divergences: >-
+    Theorem 1.3 holds as printed. C_a is the explicit constant of eq. (Ca),
+    with σ̃_a² inside the bracket as in eq. (Ca) (the end of the paper's proof
+    of Theorem 1.2 misprints σ̃_a). The Lean proof derives the generating
+    function of ν_a from Krikun's generating function rather than following
+    the paper's computation step by step. FORMALIZATION_REPORT.md records every
+    difference.
+review:
+  status: agent-audited; statements reviewed and approved by the author; proofs kernel-checked, not human-reviewed
+  reviewers:
+    - GPT-6.2 Astra statement review
+    - Gemini 4 Carbon statement review
+    - Claude proof re-audit agents
+  notes: >-
+    The compared statement is that of the repository, which the author
+    reviewed and approved. The local Comparator run of this entry is run
+    separately and recorded in the README; the official Palomar preflight has
+    not been run.
+alignment:
+  namespace: PercolationLooptrees
+  statements:
+    - source: Theorem 1.3
+      lean: PercolationLooptrees.theorem_1_3
+      module: PercolationLooptrees.Statements.Section1
+      status: proved
+acknowledgements: >-
+  Lean, Mathlib, the random-trees library and the random-stable-looptrees
+  formalization.

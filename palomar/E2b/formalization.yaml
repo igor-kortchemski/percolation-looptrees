@@ -1,0 +1,201 @@
+# Metadata of Palomar entry E2b (Theorem 1.2 (ii)), schema v0.4.
+version: v0.4
+project:
+  name: "Percolation on random triangulations and stable looptrees: Theorem 1.2 (ii)"
+  description: >-
+    Theorem 1.2 (ii) of "Percolation on random triangulations and stable
+    looptrees" by Nicolas Curien and Igor Kortchemski, in corrected form, with a
+    Mathlib-only statement file. On the type I uniform infinite planar
+    triangulation (UIPT) with critical Bernoulli site percolation (a = 1/2), let
+    H°_{1/2}(n) be the hull of the white cluster of the origin conditioned on
+    the percolation being nice (the root edge goes from a white to a black
+    vertex), on its perimeter being n and on its being finite, and let
+    ∂H°_{1/2}(n) be its exterior vertices with the graph distance of its
+    boundary. Then n^{−2/3}·∂H°_{1/2}(n) converges in distribution for the
+    Gromov–Hausdorff topology to 3^{−1/3}·𝓛_{3/2}, where 𝓛_{3/2} is the
+    stable looptree of index 3/2 (PercolationLooptrees.theorem_1_2_critical).
+    The paper prints 3^{1/3}: the norming constant of its eq. (invprinc) should
+    be (c|Γ(−α)|)^{1/α}, not (c|Γ(−α)|)^{−1/α}; the exponent 2/3 is as printed.
+    The entry also compares the existence of the UIPT and of its Bernoulli
+    percolation, which show that the hypotheses are satisfiable. This is one
+    of four Palomar entries drawn from the paper (E1: Theorem 1.1; E2a:
+    Theorem 1.2 (i), (iii); E2b: Theorem 1.2 (ii); E3: Theorem 1.3); the
+    repository proves all 19 numbered statements of the paper.
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR]
+  msc2020: [60K35, 05C80, 60J80, 60D05, 05C10]
+sources:
+  - title: Percolation on random triangulations and stable looptrees
+    authors: [Nicolas Curien, Igor Kortchemski]
+    id: arXiv:1307.6818v3
+    type: paper
+    location: https://arxiv.org/abs/1307.6818v3
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Theorem 1.2 (ii) only, in corrected form. Published as Probab. Theory
+      Related Fields 163 (2015), no. 1–2, 303–337, doi:10.1007/s00440-014-0593-5.
+      The paper is not redistributed in this repository and is not covered by
+      the code license. The correction is justified in FORMALIZATION_REPORT.md
+      (D2).
+related_formalizations:
+  - id: palomar/E2a
+    relationship: related
+    note: >-
+      Sibling entry in this repository (palomar/E2a/formalization.yaml):
+      Theorem 1.2 (i), (iii), split from this entry to fit the Challenge size
+      limit. Referenced by repository path until it has a registry identifier.
+  - id: palomar/E1
+    relationship: related
+    note: >-
+      Sibling entry in this repository (palomar/E1/formalization.yaml):
+      Theorem 1.1. Referenced by repository path until it has a registry
+      identifier.
+  - id: palomar/E3
+    relationship: related
+    note: >-
+      Sibling entry in this repository (palomar/E3/formalization.yaml):
+      Theorem 1.3. Referenced by repository path until it has a registry
+      identifier.
+  - id: https://github.com/igor-kortchemski/random-stable-looptrees
+    relationship: uses
+    note: >-
+      The published formalization of "Random stable looptrees" by Igor
+      Kortchemski (Apache-2.0), a Lake Git dependency pinned at v1.0.2, commit
+      2a463e3e244c8fd31676d6b6dbb7047bdf497ab2. Its Corollary 1.3 (the scaling
+      limit of Boltzmann dissections with heavy-tailed face degrees, proved
+      there in corrected form) is the compared pin of the stable looptree law
+      here, and it is used in the proof of Theorem 1.2 (ii).
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: uses
+    note: >-
+      The random-trees library by Igor Kortchemski (Apache-2.0), a Lake Git
+      dependency pinned at v1.1.0, commit 099711584b85c3fbd80ed0601fe9f370fe074f5f:
+      maps with boundary and their scooping, the Janson–Stefánsson bijection,
+      looptrees, stable processes and Gromov–Hausdorff laws.
+status:
+  scope: >-
+    Compared with palomar/E2b/comparator.json: the Mathlib-only Challenge
+    palomar/E2b/PercolationLooptreesE2bChallenge.lean (792 lines, 42,882
+    bytes) against palomar/E2b/PercolationLooptreesE2bSolution.lean, which
+    imports PercolationLooptrees.Statements.Section1 and Section4 and proves
+    two statements of its own (below). 38 compared theorems: the statement
+    theorem_1_2_critical; exists_uipt and exists_isBernoulliPercolation; five
+    pins and satisfiability facts (below); and 30 construction facts used
+    inside definitions. Four definition holes (definition_names), each with
+    its intended value and the compared theorems that fix it. (1)
+    BGW.RandomMaps.ExposureBoundaryMap.exposedVertexCount, the number of
+    exposed (exterior) vertices of a map with boundary: pinned by
+    exposedVertexCount_some_ofRaw, exposedVertexCount (some ⟨m, ofRaw R⟩) =
+    Nat.card R.ExteriorVertex, on every map since every map is ofRaw R; its
+    value at the vertex map † is not used. (2)
+    BGW.MetricMeasure.ScaledMetric.instMetricSpace, the metric c·dist on a
+    space X with the topology of X: pinned by the library theorem
+    ScaledMetric.dist_toScaled, and a metric space structure is determined by
+    its distance. (3) SimpleGraph.Connected.metricSpace, the graph distance of
+    a connected graph: pinned by
+    PercolationLooptrees.Palomar.dist_connectedMetricSpace, dist x y =
+    G.dist x y, proved in the Solution by rfl. (4) BGW.Looptrees.looptreeLaw θ,
+    the law of the stable looptree 𝓛_θ coded by the normalized excursion of
+    the θ-stable Lévy process with Laplace exponent λ^θ (the normalization of
+    "Random stable looptrees"; restating it would take about 450 lines):
+    pinned by Looptrees.Proofs.Corollary1_3.tendsto_dissectionGHLaw_seq,
+    Corollary 1.3 of "Random stable looptrees" as proved in that published
+    formalization (for a critical offspring law μ with μ(1) = 0 and
+    μ([k,∞)) ∼ c·k^{−α}, α ∈ (1,2), the Boltzmann dissections of the
+    (q_k+1)-gon with distances multiplied by q_k^{−1/α} converge in law to
+    (c|Γ(1−α)|/μ(0))^{1/α}·𝓛_α). By uniqueness of limits, and since scaling by
+    a positive constant is invertible on the Gromov–Hausdorff space, it fixes
+    looptreeLaw α whenever its hypotheses can be met. Satisfiability at
+    α = 3/2, the index of Theorem 1.2 (ii):
+    PercolationLooptrees.Palomar.exists_admissible_offspring_looptree, proved in
+    the Solution with the law of tail μ([k,∞)) = max(k,2)^{−3/2}/S for k ≥ 1,
+    S = Σ_{j≥1} max(j,2)^{−3/2} (so that μ(1) = 0 and the mean is 1). The
+    identification of the limit therefore does not rest on Theorem 1.2 itself.
+    Technical spellings that change no value: the `let _height := @Real.norm`
+    in exposedVertexCount (it reproduces the library's definitional height),
+    the explicit match auxiliary IsTriangulationWithBoundary.match_1, and
+    construction facts declared explicitly because Lean would otherwise share
+    proof auxiliaries within one file. The repository's other results, and
+    the full Challenge of PercolationLooptreesChallenge (a local check, not a
+    Palomar entry), are described in the root formalization.yaml.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: PercolationLooptrees.theorem_1_2_critical
+      file: PercolationLooptrees/Statements/Section1.lean
+      comparator_config: palomar/E2b/comparator.json
+    - declaration: PercolationLooptrees.exists_uipt
+      file: PercolationLooptrees/Statements/Section4.lean
+      comparator_config: palomar/E2b/comparator.json
+    - declaration: PercolationLooptrees.exists_isBernoulliPercolation
+      file: PercolationLooptrees/Statements/Section4.lean
+      comparator_config: palomar/E2b/comparator.json
+    - declaration: PercolationLooptrees.Palomar.exists_admissible_offspring_looptree
+      file: palomar/E2b/PercolationLooptreesE2bSolution.lean
+      comparator_config: palomar/E2b/comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [claude-opus-5-5, claude-sonnet-5-5, moonshotai/kimi-k3.1-pro, gpt-6.2-sol, gpt-6.2-astra, gemini-4-carbon]
+      framework: >-
+        Claude Code coordinator with Claude, Kimi (through Open Math OS) and
+        GPT-6.2 Sol (through Codex) workers
+      tool_setup: >-
+        Lean 4.35.0, Mathlib v4.35.0, random-trees-lean v1.1.0 and
+        random-stable-looptrees v1.0.2. Statements were drafted and reviewed by
+        agents, each blind and separately by GPT-6.2 Astra and Gemini 4 Carbon;
+        the author reviewed and approved them before they were fixed. Every proof
+        was checked against these statements and re-audited by an independent
+        reviewer. The single-file Challenge, its holes and pins, and the
+        Solution's proofs of the pins were written by an agent; the author
+        chose the split into four entries.
+      prompting_notes: >-
+        Formalize every numbered statement of the paper, preserving hypotheses,
+        quantifiers and boundary cases, with no cited result as a hypothesis;
+        when a printed statement is false, prove the corrected statement and
+        record the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, a coauthor of the paper. The errors of the
+    paper were found by an audit by GPT-6.2 Astra and checked by a second model,
+    numerically where possible. Agent audits are not human peer review, and no
+    human line-by-line review of the proofs is claimed.
+fidelity:
+  divergences: >-
+    The scaling constant is corrected: the limit is 3^{−1/3}·𝓛_{3/2}, not
+    3^{1/3}·𝓛_{3/2}. For a tree whose offspring law satisfies μ(k) ∼ c·k^{−1−α}
+    the Łukasiewicz path is normed by (c|Γ(−α)|n)^{1/α}; here
+    ν(k) ∼ (√3/(4√π))·k^{−5/2} and |Γ(−3/2)| = 4√π/3, so c|Γ(−3/2)| = 3^{−1/2}
+    and the constant is 3^{−1/3}. The UIPT is defined by the local convergence
+    of Curien's balls, equivalent to the paper's; the law of H°_{1/2}(n) is
+    defined through its masses; convergence in distribution is that of the
+    integrals of bounded continuous functions on the Gromov–Hausdorff space.
+    FORMALIZATION_REPORT.md records every difference.
+review:
+  status: agent-audited; statements reviewed and approved by the author; proofs kernel-checked, not human-reviewed
+  reviewers:
+    - GPT-6.2 Astra statement review
+    - Gemini 4 Carbon statement review
+    - Claude proof re-audit agents
+  notes: >-
+    The compared statements are those of the repository, which the author
+    reviewed and approved. The local Comparator run of this entry is run separately and
+    recorded in the README; the official Palomar preflight has not been run.
+alignment:
+  namespace: PercolationLooptrees
+  statements:
+    - source: Theorem 1.2 (ii)
+      lean: PercolationLooptrees.theorem_1_2_critical
+      module: PercolationLooptrees.Statements.Section1
+      status: proved in corrected form
+      note: Limit 3^{−1/3}·L_{3/2}.
+acknowledgements: >-
+  Lean, Mathlib, the random-trees library and the random-stable-looptrees
+  formalization.

@@ -24,8 +24,9 @@ abstract: >-
   numbered statements of the paper are proved and Definition 3.1 is formalized;
   Theorems 1.1 and 1.2 (ii), Propositions 3.2, 4.2, 5.1 and 6.3, Lemma 6.6 and
   Corollary 6.7 are proved in corrected form, and Lemma 4.3 in a vertex-metric
-  form. The uniform infinite planar triangulation is constructed and the cited
-  facts are proved. The proofs use only the axioms propext, Classical.choice and
+  form; Remark 3.3 is also proved. The uniform infinite planar triangulation is
+  constructed, and Angel's facts on the percolation interface and Krikun's
+  enumeration are proved. The proofs use only the axioms propext, Classical.choice and
   Quot.sound. Produced with AI assistance; the Lean kernel checks the proofs.
 references:
   - type: article

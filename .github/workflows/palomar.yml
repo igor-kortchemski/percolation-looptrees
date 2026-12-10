@@ -1,0 +1,68 @@
+name: Palomar full mechanical preflight
+
+# Manual dispatch only. Runs Palomar's official verifier (mode: full) on this commit, for one of
+# the four Palomar entries. It does not submit or register a result; inspect its mechanical report
+# afterwards. Each entry is a folder palomar/<entry>/ with comparator.json and formalization.yaml;
+# the metadata path is the formalization.yaml next to the chosen comparator.json. The root
+# comparator.json is the repository's full local check, not a Palomar entry, and is not offered.
+on:
+  workflow_dispatch:
+    inputs:
+      comparator_config_path:
+        description: "Comparator configuration of the entry to verify"
+        required: true
+        type: choice
+        default: palomar/E1/comparator.json
+        options:
+          - palomar/E1/comparator.json
+          - palomar/E2a/comparator.json
+          - palomar/E2b/comparator.json
+          - palomar/E3/comparator.json
+      request_id:
+        description: "Exactly 12 lowercase letters or digits"
+        required: true
+        type: string
+      authorization_relationship:
+        description: "Truthful relationship to the formalization (recorded in the report)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  paths:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    outputs:
+      metadata: ${{ steps.paths.outputs.metadata }}
+    steps:
+      - id: paths
+        env:
+          CONFIG: ${{ inputs.comparator_config_path }}
+        run: |
+          set -euo pipefail
+          case "$CONFIG" in
+            palomar/E1/comparator.json|palomar/E2a/comparator.json|palomar/E2b/comparator.json|palomar/E3/comparator.json) ;;
+            *) echo "unknown entry configuration: $CONFIG" >&2; exit 1 ;;
+          esac
+          echo "metadata=${CONFIG%comparator.json}formalization.yaml" >> "$GITHUB_OUTPUT"
+
+  verify:
+    needs: paths
+    if: ${{ !github.event.repository.private }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: ${{ inputs.request_id }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        ${{ format(
+          '{{"comparator_config_path":{0},"formalization_metadata_path":{1},"authorization_relationship":{2}}}',
+          toJSON(inputs.comparator_config_path),
+          toJSON(needs.paths.outputs.metadata),
+          toJSON(inputs.authorization_relationship)
+        ) }}
