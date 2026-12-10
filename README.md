@@ -26,7 +26,7 @@ Palomar preflight has not been run. The CI badge above shows the build of the cu
 
 Let $T_\infty$ be the type I UIPT (loops and multiple edges allowed) with Bernoulli site
 percolation of parameter $a\in(0,1)$, conditioned on the percolation being *nice* (the root edge
-joins a white and a black vertex). $\mathcal H^\circ_a$ is the hull of the white cluster of the
+goes from a white vertex to a black vertex). $\mathcal H^\circ_a$ is the hull of the white cluster of the
 origin and $\partial\mathcal H^\circ_a(n)$ its boundary, as a metric space, conditionally on
 $\sharp\partial\mathcal H^\circ_a=n$ and $\sharp\mathcal H^\circ_a<\infty$. Convergence of random spaces is
 in distribution for the Gromov–Hausdorff topology.
@@ -39,7 +39,7 @@ in distribution for the Gromov–Hausdorff topology.
 | Theorem 1.2 (iii) | [`theorem_1_2_subcritical`](PercolationLooptrees/Statements/Section1.lean#L110) | $0<a<1/2$: $n^{-1/2}\cdot\partial\mathcal H^\circ_a(n)\to C_a\cdot\mathcal T_{\mathbf e}$, the tree coded by the Brownian excursion |
 | Theorem 1.3 | [`theorem_1_3`](PercolationLooptrees/Statements/Section1.lean#L125) | $C_a\sim\frac{2}{\sqrt3}(a-\frac12)$ as $a\downarrow\frac12$ and $C_a\sim\frac{3^{3/4}}{8}(\frac12-a)^{-1/2}$ as $a\uparrow\frac12$ |
 | Proposition 2.1 | [`proposition_2_1`](PercolationLooptrees/Statements/Section4.lean#L211) | necklace surgery: a nicely percolated triangulation with finite root interface is the gluing of its two hulls along an $(n,m)$-necklace, bijectively |
-| Proposition 3.2, corrected | [`proposition_3_2`](PercolationLooptrees/Statements/Section3.lean#L30) | under $Q_a$, $\mathsf{Tree}(T)$ is a two-type Galton–Watson tree: $Q_a(\mathsf{Tree}(T)=t)=(r_c(2a+\gamma)/2)^{\lvert t\rvert}\,\mathrm{GW}_{\mu^\circ_a,\mu^\bullet}(t)$ for $\lvert t\rvert\ge2$ |
+| Proposition 3.2, corrected | [`proposition_3_2`](PercolationLooptrees/Statements/Section3.lean#L30) | $Q_a$ gives each tree its two-type Galton–Watson weight times a factor depending only on its size, so that at fixed size $\mathsf{Tree}(T)$ has the Galton–Watson law: $Q_a(\mathsf{Tree}(T)=t)=(r_c(2a+\gamma)/2)^{\lvert t\rvert}\,\mathrm{GW}_{\mu^\circ_a,\mu^\bullet}(t)$ for $\lvert t\rvert\ge2$ |
 | Remark 3.3 | [`remark_3_3`](PercolationLooptrees/Statements/Remark3_3.lean#L24) | the means of $\mu^\bullet$ and $\mu^\circ_a$ are $1/\gamma$ and $\gamma/(2a)$; the two-type tree is critical if and only if $a=1/2$ |
 | Proposition 4.2, corrected | [`proposition_4_2_conditioned`](PercolationLooptrees/Statements/Section4.lean#L292) | law of $(\mathcal H^\circ_a,\sharp\partial\mathcal H^\bullet_a)$ given nice, with the factor $1/P_a(\text{nice})=2/(\sqrt3\,a(1-a))$ |
 | Lemma 4.3, vertex-metric form | [`lemma_4_3`](PercolationLooptrees/Statements/Lemma4_3.lean#L36) | $\mathsf{Scoop}(T)$ and $\overline{\mathsf{Loop}}(\mathcal G(\mathsf{Tree}(T)))$ have the same vertex set up to a distance-preserving bijection |

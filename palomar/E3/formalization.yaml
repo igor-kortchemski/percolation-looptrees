@@ -18,8 +18,10 @@ project:
     a simple boundary; the Challenge restates these counts, the maps with
     boundary they count, ν_a, its tilt and C_a. This is one of four Palomar
     entries drawn from the paper (E1: Theorem 1.1; E2a: Theorem 1.2 (i), (iii);
-    E2b: Theorem 1.2 (ii); E3: Theorem 1.3); the repository proves all 19
-    numbered statements of the paper.
+    E2b: Theorem 1.2 (ii); E3: Theorem 1.3); the repository
+    proves all 19 numbered statements of the paper, 8 of them in corrected form,
+    and Lemma 4.3 in vertex-metric form (equality of the multigraphs, with edge
+    multiplicities, is not formalized).
   authors:
     - Igor Kortchemski
   license: Apache-2.0

@@ -6,8 +6,8 @@ project:
     Lean 4 formalization of every numbered statement of "Percolation on random
     triangulations and stable looptrees" by Nicolas Curien and Igor Kortchemski.
     On the type I uniform infinite planar triangulation (UIPT) with Bernoulli
-    site percolation of parameter a, conditioned on the root edge joining a white
-    and a black vertex, let H°_a be the hull of the white cluster of the origin.
+    site percolation of parameter a, conditioned on the root edge going from a white
+    vertex to a black vertex, let H°_a be the hull of the white cluster of the origin.
     Nine statements are compared with a Mathlib-only statement file: for a = 1/2,
     the probability that the perimeter of H° is n is asymptotic to
     4·3^{1/6}/Γ(−2/3)² · n^{−4/3} (Theorem 1.1, corrected constant); given that
