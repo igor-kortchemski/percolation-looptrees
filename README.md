@@ -142,7 +142,7 @@ run Comparator. To browse the code, open the cloned folder in VS Code with the L
 The formalization was produced with AI assistance under the direction of Igor Kortchemski, a
 coauthor of the paper: Claude Code with Claude Opus 5.5 as coordinator, and workers from several
 model families that wrote and audited proofs: Claude (Opus 5.5, Sonnet 5.5), Kimi K3.1 Pro
-through Open Math OS, and OpenAI models through Codex; GPT-6.2 Astra and Gemini 4 Carbon
+through Open Math OS, and GPT-6.2 Sol through Codex; GPT-6.2 Astra and Gemini 4 Carbon
 reviewed the statements, blind and separately. The author reviewed and approved the statements,
 including every corrected one, before they were fixed; every proof was then checked against them
 and re-audited by an independent reviewer. The errors in the paper were found by an audit of the

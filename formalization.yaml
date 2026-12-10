@@ -122,10 +122,10 @@ status:
 automation:
   methods:
     - method: agent
-      models: [claude-opus-5-5, claude-sonnet-5-5, moonshotai/kimi-k3.1-pro, gpt-6.2-astra, gemini-4-carbon]
+      models: [claude-opus-5-5, claude-sonnet-5-5, moonshotai/kimi-k3.1-pro, gpt-6.2-sol, gpt-6.2-astra, gemini-4-carbon]
       framework: >-
         Claude Code coordinator with Claude, Kimi (through Open Math OS) and
-        OpenAI (through Codex) workers
+        GPT-6.2 Sol (through Codex) workers
       tool_setup: >-
         Lean 4.35.0, Mathlib v4.35.0, random-trees-lean v1.1.0 and
         random-stable-looptrees v1.0.2. Statements were drafted and reviewed by
