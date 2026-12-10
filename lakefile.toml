@@ -1,0 +1,34 @@
+name = "percolationLooptrees"
+version = "0.1.0"
+defaultTargets = ["PercolationLooptrees"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+# Mathlib v4.35.0
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "bgw"
+git = "https://github.com/igor-kortchemski/random-trees-lean.git"
+# random-trees-lean v1.1.0
+rev = "099711584b85c3fbd80ed0601fe9f370fe074f5f"
+
+[[require]]
+name = "looptrees"
+git = "https://github.com/igor-kortchemski/random-stable-looptrees.git"
+# random-stable-looptrees v1.0.2
+rev = "2a463e3e244c8fd31676d6b6dbb7047bdf497ab2"
+
+[[lean_lib]]
+name = "PercolationLooptrees"
+
+[[lean_lib]]
+name = "PercolationLooptreesChallenge"
+
+[[lean_lib]]
+name = "PercolationLooptreesSolution"
