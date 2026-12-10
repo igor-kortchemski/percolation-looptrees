@@ -116,8 +116,8 @@ two because one Challenge for it would exceed the 1,000-line limit.
 | Entry | Compares | Challenge | Compared theorems | Definition holes, and the compared theorems that pin them |
 | --- | --- | --- | ---: | --- |
 | [E1](palomar/E1) | Theorem 1.1 (`theorem_1_1`, `theorem_1_1_joint`), existence and uniqueness of the UIPT, existence of percolation | 508 lines, 25.0 KiB | 12 | `exposedVertexCount` (exposed vertices of a map) ← `exposedVertexCount_some_ofRaw` with `BoundaryMap.ofRaw_surjective` |
-| [E2a](palomar/E2a) | Theorem 1.2 (i), (iii), existence of the UIPT and of percolation | 938 lines, 51.6 KiB | 62 | `exposedVertexCount` as in E1; `ScaledMetric.instMetricSpace` ← `ScaledMetric.dist_toScaled`; `SimpleGraph.Connected.metricSpace` ← `Palomar.dist_connectedMetricSpace`; `scaledCrtGHLaw` (law of $c\cdot\mathcal T_{\mathbf e}$) ← `clockwiseDissection_gh_tendsto` (Curien–Haas–Kortchemski) and `Palomar.scaledCrtGHLaw_eq_map_ghScale`; satisfiability: `Palomar.exists_admissible_offspring_crt` |
-| [E2b](palomar/E2b) | Theorem 1.2 (ii), existence of the UIPT and of percolation | 792 lines, 41.9 KiB | 38 | `exposedVertexCount`, `ScaledMetric.instMetricSpace`, `SimpleGraph.Connected.metricSpace` as in E2a; `looptreeLaw` (law of $\mathcal L_\alpha$) ← `Corollary1_3.tendsto_dissectionGHLaw_seq` (*Random stable looptrees*, Corollary 1.3); satisfiability at $\alpha=3/2$: `Palomar.exists_admissible_offspring_looptree` |
+| [E2a](palomar/E2a) | Theorem 1.2 (i), (iii), existence of the UIPT and of percolation | 976 lines, 54.6 KiB | 62 | `exposedVertexCount` as in E1; `ScaledMetric.instMetricSpace` ← `ScaledMetric.dist_toScaled`; `SimpleGraph.Connected.metricSpace` ← `Palomar.dist_connectedMetricSpace`; `scaledCrtGHLaw` (law of $c\cdot\mathcal T_{\mathbf e}$) ← `clockwiseDissection_gh_tendsto` (Curien–Haas–Kortchemski) and `Palomar.scaledCrtGHLaw_eq_map_ghScale`; satisfiability: `Palomar.exists_admissible_offspring_crt` |
+| [E2b](palomar/E2b) | Theorem 1.2 (ii), existence of the UIPT and of percolation | 808 lines, 43.2 KiB | 38 | `exposedVertexCount`, `ScaledMetric.instMetricSpace`, `SimpleGraph.Connected.metricSpace` as in E2a; `looptreeLaw` (law of $\mathcal L_\alpha$) ← `Corollary1_3.tendsto_dissectionGHLaw_seq` (*Random stable looptrees*, Corollary 1.3); satisfiability at $\alpha=3/2$: `Palomar.exists_admissible_offspring_looptree` |
 | [E3](palomar/E3) | Theorem 1.3 | 403 lines, 16.3 KiB | 13 | none |
 
 The other compared theorems are construction facts used inside definitions (well-definedness on
@@ -139,8 +139,10 @@ The output folder must lie outside the checkout and be new or empty. The script 
 modules named in the configuration, exports both with the toolchain's `leanexport`, checks that
 the selected declarations match and use only the permitted axioms, replays the Solution in
 `leanchecker` and NanoDa, and writes logs and `result.json` there. It runs without the Linux
-sandbox of `lake comparator` and is not an official Palomar report. The local runs of the four
-entries at this commit are not yet recorded here. The manual workflow
+sandbox of `lake comparator` and is not an official Palomar report. In December 2026 the local runs
+of the four entries and of the full local Challenge passed on these sources (statement comparison,
+axiom check, `leanchecker` and NanoDa replay), and every name each entry selects has a declaration
+line of its own in its Challenge. The manual workflow
 [palomar.yml](.github/workflows/palomar.yml) runs Palomar's official verifier on one entry
 (its `comparator.json` path is an input); it has not been run.
 

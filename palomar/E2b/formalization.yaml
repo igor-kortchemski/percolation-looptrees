@@ -1,7 +1,7 @@
 # Metadata of Palomar entry E2b (Theorem 1.2 (ii)), schema v0.4.
 version: v0.4
 project:
-  name: "Percolation on random triangulations and stable looptrees: Theorem 1.2 (ii)"
+  name: Percolation on random triangulations and stable looptrees
   description: >-
     Theorem 1.2 (ii) of "Percolation on random triangulations and stable
     looptrees" by Nicolas Curien and Igor Kortchemski, in corrected form, with a
@@ -81,7 +81,7 @@ related_formalizations:
 status:
   scope: >-
     Compared with palomar/E2b/comparator.json: the Mathlib-only Challenge
-    palomar/E2b/PercolationLooptreesE2bChallenge.lean (792 lines, 42,882
+    palomar/E2b/PercolationLooptreesE2bChallenge.lean (808 lines, 44,203
     bytes) against palomar/E2b/PercolationLooptreesE2bSolution.lean, which
     imports PercolationLooptrees.Statements.Section1 and Section4 and proves
     two statements of its own (below). 38 compared theorems: the statement

@@ -1,7 +1,7 @@
 # Metadata of Palomar entry E2a (Theorem 1.2 (i), (iii)), schema v0.4.
 version: v0.4
 project:
-  name: "Percolation on random triangulations and stable looptrees: Theorem 1.2 (i), (iii)"
+  name: Percolation on random triangulations and stable looptrees
   description: >-
     Theorem 1.2 (i) and (iii) of "Percolation on random triangulations and
     stable looptrees" by Nicolas Curien and Igor Kortchemski, as printed, with a
@@ -83,7 +83,7 @@ related_formalizations:
 status:
   scope: >-
     Compared with palomar/E2a/comparator.json: the Mathlib-only Challenge
-    palomar/E2a/PercolationLooptreesE2aChallenge.lean (938 lines, 52,883
+    palomar/E2a/PercolationLooptreesE2aChallenge.lean (976 lines, 55,946
     bytes) against palomar/E2a/PercolationLooptreesE2aSolution.lean, which
     imports PercolationLooptrees.Statements.Section1 and Section4 and proves
     three statements of its own (below). 62 compared theorems: the statements

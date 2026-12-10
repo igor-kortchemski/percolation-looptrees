@@ -433,8 +433,8 @@ Four entries, each a single Mathlib-only Challenge file in `palomar/<entry>/` wi
 | Entry | Compared statements | Challenge | Compared theorems | Definition holes |
 | --- | --- | --- | ---: | ---: |
 | E1 | `theorem_1_1`, `theorem_1_1_joint`, `exists_uipt`, `IsUIPT.unique`, `exists_isBernoulliPercolation` | 508 lines, 25,556 bytes | 12 | 1 |
-| E2a | `theorem_1_2_supercritical`, `theorem_1_2_subcritical`, `exists_uipt`, `exists_isBernoulliPercolation` | 938 lines, 52,883 bytes | 62 | 4 |
-| E2b | `theorem_1_2_critical`, `exists_uipt`, `exists_isBernoulliPercolation` | 792 lines, 42,882 bytes | 38 | 4 |
+| E2a | `theorem_1_2_supercritical`, `theorem_1_2_subcritical`, `exists_uipt`, `exists_isBernoulliPercolation` | 976 lines, 55,946 bytes | 62 | 4 |
+| E2b | `theorem_1_2_critical`, `exists_uipt`, `exists_isBernoulliPercolation` | 808 lines, 44,203 bytes | 38 | 4 |
 | E3 | `theorem_1_3` | 403 lines, 16,723 bytes | 13 | 0 |
 
 Each definition hole is a definition whose value is not compared, fixed by compared theorems

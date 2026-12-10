@@ -1,7 +1,7 @@
 # Metadata of Palomar entry E1 (Theorem 1.1), schema v0.4.
 version: v0.4
 project:
-  name: "Percolation on random triangulations and stable looptrees: Theorem 1.1"
+  name: Percolation on random triangulations and stable looptrees
   description: >-
     Theorem 1.1 of "Percolation on random triangulations and stable looptrees"
     by Nicolas Curien and Igor Kortchemski, in corrected form, with a

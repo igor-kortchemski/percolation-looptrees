@@ -49,7 +49,7 @@ percolation of parameter `a` (unconditioned). The paper's laws are conditioned o
 nice (Section 4.1); they are written `ProbabilityTheory.cond ν {M | M.IsNice}`. Hull events forget the
 colours (`H° = h` is an isomorphism of uncoloured maps), perimeters take values in `ℕ∞`.
 
-Hulls of local maps are computed on a realization (`LocalMap.realize`), which is required to be a
+Hulls of local maps are computed on a realization (`LocalMap.realize`), which is now required to be a
 genuine rooted map (`DartMap.IsWellFormed`); realizations exist and are unique up to root-preserving
 isomorphism, so hulls do not depend on the choice (first group of statements).
 
